@@ -5,7 +5,8 @@ Usage:
   KV_REST_API_URL=... KV_REST_API_TOKEN=... python challenge/tools/export_votes.py --matchday 17 --out votes.json
 
 Copy the two values from the Vercel project (Storage -> the Upstash database -> .env.local).
-Keep the export outside the repository: only the top five nicknames and the points are published.
+Keep the export outside the repository: it holds the voter ids. The leaderboard publishes nicknames,
+points and a hash of each id.
 """
 import argparse
 import json
@@ -24,6 +25,11 @@ def fetch(url, token, command):
     return result["result"]
 
 
+def parse(flat):
+    """HGETALL's flat [voter, entry, ...] list as entries carrying their voter id."""
+    return [dict(json.loads(flat[i + 1]), voter=flat[i]) for i in range(0, len(flat), 2)]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--matchday", type=int, required=True)
@@ -33,8 +39,7 @@ def main():
     token = os.environ.get("KV_REST_API_TOKEN") or os.environ.get("UPSTASH_REDIS_REST_TOKEN")
     if not url or not token:
         sys.exit("Set KV_REST_API_URL and KV_REST_API_TOKEN (from the Vercel project's Upstash database).")
-    flat = fetch(url, token, ["HGETALL", f"challenge:md{args.matchday}:votes"])
-    votes = [json.loads(flat[i + 1]) for i in range(0, len(flat), 2)]
+    votes = parse(fetch(url, token, ["HGETALL", f"challenge:md{args.matchday}:votes"]))
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(votes, f, ensure_ascii=False, indent=1)
     print(f"{len(votes)} votes written to {args.out}")

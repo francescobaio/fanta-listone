@@ -28,7 +28,9 @@ http.createServer((req, res) => {
     });
     return;
   }
-  const file = path.join(PUBLIC, url.pathname === "/" ? "index.html" : path.normalize(url.pathname));
+  const name = url.pathname === "/" ? "index.html" : path.normalize(url.pathname);
+  /* Like cleanUrls on Vercel: /cambi serves cambi.html. */
+  const file = path.join(PUBLIC, path.extname(name) ? name : `${name}.html`);
   if (!file.startsWith(PUBLIC) || !fs.existsSync(file)) { res.statusCode = 404; return res.end("not found"); }
   res.setHeader("Content-Type", TYPES[path.extname(file)] || "application/octet-stream");
   fs.createReadStream(file).pipe(res);

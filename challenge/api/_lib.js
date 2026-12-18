@@ -7,18 +7,14 @@ const picks = require("../picks/current.json");
 
 const MAX_VOTES_PER_ADDRESS = 3;
 const ADDRESS_WINDOW_SECONDS = 30 * 24 * 3600;
-const POPULAR_SHOWN = 5;
+const POPULAR_SHOWN = 10;
+const OTHERS_SHOWN = 200;
 
-/** Voting is open from voting_opens (if set) until voting_closes, the first kickoff. */
+/** Voting is open from voting_opens (if set) until voting_closes, the league's market close. */
 function isOpen(now = new Date(), env = process.env) {
   if (env.CHALLENGE_ALWAYS_OPEN === "1") return true;
   const opens = lib.challenge.voting_opens ? new Date(lib.challenge.voting_opens) : null;
   return (!opens || now >= opens) && now < new Date(lib.challenge.voting_closes);
-}
-
-/** Claude's and the manager's picks unlock at the market close, so nobody can copy them into a league. */
-function revealDue(now = new Date()) {
-  return !lib.challenge.reveal_after || now >= new Date(lib.challenge.reveal_after);
 }
 
 /** Voting has ended: from now on everyone may see the picks. */
@@ -69,9 +65,26 @@ function popular(flatTally, votes) {
   return { votes, transfers: rows.slice(0, POPULAR_SHOWN) };
 }
 
-/** What a voter sees after voting, or anyone after voting closes. */
-function reveal(flatTally, votes) {
-  return { claude: lib.picks.claude, manager: lib.picks.manager || null, popular: popular(flatTally, votes) };
+/** Everyone else's vote, newest first, from the votes hash [voter, entry, ...]; never the voter ids. */
+function others(flatVotes, voter) {
+  const rows = [];
+  for (let i = 0; i < (flatVotes || []).length; i += 2) {
+    if (flatVotes[i] === voter) continue;
+    const { nick, transfers, credits, at } = JSON.parse(flatVotes[i + 1]);
+    rows.push({ nick, transfers, credits, at });
+  }
+  rows.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  return rows.slice(0, OTHERS_SHOWN);
+}
+
+/** What a voter sees right after voting, and anyone once voting has closed. */
+function reveal(flatTally, votes, flatVotes, voter) {
+  return {
+    claude: lib.picks.claude,
+    manager: lib.picks.manager || null,
+    popular: popular(flatTally, votes),
+    others: others(flatVotes, voter),
+  };
 }
 
 function send(res, status, body) {
@@ -80,7 +93,7 @@ function send(res, status, body) {
 }
 
 const lib = {
-  challenge, picks, isOpen, isClosed, revealDue, prefix, redis, addressHash, reveal, send,
+  challenge, picks, isOpen, isClosed, prefix, redis, addressHash, reveal, send,
   key: require("../public/rules.js").key,
   validate: require("../public/rules.js").validate,
   transferKey: require("../public/rules.js").transferKey,

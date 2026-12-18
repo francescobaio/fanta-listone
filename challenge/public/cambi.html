@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>I cambi di tutti · Can you beat Claude?</title>
+  <meta name="description" content="Claude ha già scelto i suoi 3 cambi su una rosa vera di fantacalcio. Fai i tuoi e scopri chi fa più punti.">
+  <meta property="og:title" content="Can you beat Claude? ⚽🤖">
+  <meta property="og:description" content="Claude ha già scelto i suoi 3 cambi. Fai i tuoi e scopri chi fa più punti.">
+  <meta property="og:image" content="icon.png">
+  <meta name="theme-color" content="#1248d6">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="rules.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="cambi.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <img src="icon.png" alt="" class="top-icon" width="44" height="44">
+    <div>
+      <h1 class="notranslate" translate="no">Can you beat Claude?</h1>
+      <p id="subtitle">I cambi di tutti</p>
+    </div>
+  </header>
+
+  <main>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="/">⚽ Gioca</a><a href="/cambi" aria-current="page">👀 Cambi</a><a href="/classifica">🏆 Classifica</a>
+    </nav>
+
+    <section class="card center" id="locked" hidden>
+      <p class="party-emoji" aria-hidden="true">🔒</p>
+      <h2>Prima vota, poi sbirci</h2>
+      <p>I cambi di Claude e quelli degli altri si vedono solo dopo che hai votato i tuoi. Così nessuno copia.</p>
+      <p class="hint" id="locked-votes"></p>
+      <a class="cta spaced-sm" href="/">Fai i tuoi cambi ⚽</a>
+    </section>
+
+    <section class="card" id="versus" hidden></section>
+    <section class="card" id="popular" hidden></section>
+    <section class="card" id="others" hidden></section>
+    <p class="hint center" id="loading">Carico i cambi…</p>
+
+  </main>
+
+  <footer class="footer">
+    <p>Fatto con <strong>fanta-listone</strong>, una skill per Claude.</p>
+    <p>Progetto indipendente, non affiliato a Fantacalcio, Leghe Fantacalcio o Lega Serie A.</p>
+  </footer>
+</body>
+</html>

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Score a matchday of the challenge: Claude, the manager and every voter, with the official ratings.
+"""Score a matchday of the challenge and update the season leaderboard.
 
-Each entry is the squad after its transfers. Its score is the best lineup that squad could have
-fielded with the real ratings (score.py's best in hindsight), so nobody is judged on lineup luck.
+Each entry (Claude, the manager, every voter) is the squad after its transfers. Its score is the best
+lineup that squad could have fielded with the real ratings (score.py's best in hindsight), so nobody is
+judged on lineup luck. The matchday ranking then awards leaderboard points as in Formula 1
+(25, 18, 15, 12, 10, 8, 6, 4, 2, 1 to the first ten; ties share the higher award), and the season
+leaderboard adds them up. Voters appear under their nickname and a hash of their voter id, never the id.
 
 Usage:
   python challenge/tools/score_challenge.py --rules skill/fanta-listone/rules/example-listone.json \
@@ -11,6 +14,7 @@ Usage:
 votes.json is the list export_votes.py writes. Without --write it only prints the ranking.
 """
 import argparse
+import hashlib
 import json
 import statistics
 import sys
@@ -21,7 +25,18 @@ sys.path.insert(0, str(ROOT.parent / "skill" / "fanta-listone" / "scripts"))
 
 import score as scoring  # noqa: E402
 
-TOP = 5
+POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
+CLAUDE, MANAGER = "claude", "manager"
+NAMES = {CLAUDE: "Claude", MANAGER: "Manager"}
+
+
+def voter_hash(voter):
+    """Public id of a voter: the page recomputes it from the id in localStorage to find "you"."""
+    return "v" + hashlib.sha256(voter.encode()).hexdigest()[:16]
+
+
+def award(rank):
+    return POINTS[rank - 1] if rank <= len(POINTS) else 0
 
 
 def squad_after(challenge, transfers):
@@ -47,27 +62,48 @@ def rank(entries):
 
 
 def score_matchday(rules, challenge, picks, votes, ratings):
-    voters = [{"who": v["nick"], "points": points(rules, challenge, v["transfers"], ratings), "kind": "voter"}
+    voters = [{"id": voter_hash(v["voter"]), "who": v["nick"], "points": points(rules, challenge, v["transfers"], ratings)}
               for v in votes]
-    claude = {"who": "Claude", "points": points(rules, challenge, picks["claude"]["transfers"], ratings), "kind": "claude"}
+    claude = {"id": CLAUDE, "who": NAMES[CLAUDE], "points": points(rules, challenge, picks["claude"]["transfers"], ratings)}
     entries = voters + [claude]
     if picks.get("manager"):
-        entries.append({"who": "Manager", "points": points(rules, challenge, picks["manager"]["transfers"], ratings),
-                        "kind": "manager"})
+        entries.append({"id": MANAGER, "who": NAMES[MANAGER],
+                        "points": points(rules, challenge, picks["manager"]["transfers"], ratings)})
     ranked = rank(entries)
-    shown = [e for e in ranked if e["kind"] == "voter"][:TOP]
-    shown += [e for e in ranked if e["kind"] != "voter"]
     voter_points = [e["points"] for e in voters]
     return {
         "matchday": challenge["matchday"],
         "votes": len(voters),
         "claude_rank": claude["rank"],
         "voters_ahead_of_claude": sum(1 for e in voters if e["points"] > claude["points"]),
+        "voters_behind_claude": sum(1 for e in voters if e["points"] < claude["points"]),
         "voters_median": statistics.median(voter_points) if voter_points else None,
         "no_transfers": points(rules, challenge, [], ratings),
-        "ranking": [{"rank": e["rank"], "who": e["who"], "points": e["points"]}
-                    for e in sorted(shown, key=lambda e: (e["rank"], e["who"].lower()))],
+        "ranking": [{"rank": e["rank"], "id": e["id"], "who": e["who"], "points": e["points"], "award": award(e["rank"])}
+                    for e in ranked],
     }
+
+
+def standings(matchdays):
+    """Season leaderboard: awards summed per id, under the latest nickname. Claude and the manager are
+    always listed, so the board exists before the first matchday is scored."""
+    table = {i: {"id": i, "who": NAMES[i], "points": 0, "played": 0, "wins": 0} for i in (CLAUDE, MANAGER)}
+    for md in sorted(matchdays, key=lambda m: m["matchday"]):
+        for row in md["ranking"]:
+            entry = table.setdefault(row["id"], {"id": row["id"], "points": 0, "played": 0, "wins": 0})
+            entry["who"] = row["who"]
+            entry["points"] += row["award"]
+            entry["played"] += 1
+            entry["wins"] += row["rank"] == 1
+    ordered = sorted(table.values(), key=lambda e: (-e["points"], -e["wins"], e["who"].lower()))
+    for i, e in enumerate(ordered):
+        tied = i and (e["points"], e["wins"]) == (ordered[i - 1]["points"], ordered[i - 1]["wins"])
+        e["rank"] = ordered[i - 1]["rank"] if tied else i + 1
+    return ordered
+
+
+def leaderboard(matchdays):
+    return {"points_table": POINTS, "matchdays": matchdays, "standings": standings(matchdays)}
 
 
 def main():
@@ -77,7 +113,7 @@ def main():
     ap.add_argument("--votes", required=True)
     ap.add_argument("--challenge", default=str(ROOT / "public" / "data" / "challenge.json"))
     ap.add_argument("--picks", default=str(ROOT / "picks" / "current.json"))
-    ap.add_argument("--write", help="add or replace this matchday in a results.json")
+    ap.add_argument("--write", help="add or replace this matchday in a results.json and update the leaderboard")
     args = ap.parse_args()
 
     load = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))  # noqa: E731
@@ -87,13 +123,12 @@ def main():
           f"{result['voters_ahead_of_claude']} voters ahead, voters' median {result['voters_median']}, "
           f"no transfers {result['no_transfers']}")
     for row in result["ranking"]:
-        print(f"{row['rank']:>4}. {row['who']:<20} {row['points']:g}")
+        print(f"{row['rank']:>4}. {row['who']:<20} {row['points']:>6g}  +{row['award']}")
     if args.write:
         path = Path(args.write)
-        results = load(path) if path.exists() else {"matchdays": []}
-        results["matchdays"] = [m for m in results["matchdays"] if m["matchday"] != result["matchday"]] + [result]
-        results["matchdays"].sort(key=lambda m: m["matchday"])
-        path.write_text(json.dumps(results, ensure_ascii=False, indent=1) + "\n")
+        old = load(path)["matchdays"] if path.exists() else []
+        matchdays = sorted([m for m in old if m["matchday"] != result["matchday"]] + [result], key=lambda m: m["matchday"])
+        path.write_text(json.dumps(leaderboard(matchdays), ensure_ascii=False, indent=1) + "\n")
         print(f"Written to {path}")
 
 

@@ -176,7 +176,6 @@ input:focus { outline: none; border-color: var(--sky); }
 
 /* Reveal */
 .versus { display: grid; gap: 10px; margin-top: 10px; }
-@media (min-width: 600px) { .versus { grid-template-columns: repeat(3, 1fr); } }
 .side { border: 2px solid var(--line); border-radius: 14px; padding: 12px; }
 .side h3 { font-size: 1rem; margin-bottom: 8px; }
 .side.claude { border-color: var(--orange); }
@@ -238,3 +237,52 @@ tr.claude td { color: var(--orange); font-weight: 800; }
 }
 .pick-list { list-style: none; margin: 0; padding: 0; }
 .pick-list .section { color: var(--muted); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin: 10px 0 6px; }
+
+/* Section tabs on every page */
+.nav {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 6px 20px rgba(10, 28, 82, .12);
+}
+.nav a {
+  text-align: center; text-decoration: none; color: var(--muted); font-weight: 800; font-size: .92rem;
+  padding: 10px 4px; border-radius: 12px;
+}
+.nav a[aria-current="page"] { background: var(--navy); color: #fff; }
+.lock-link { margin-top: 14px; }
+.lock-link[hidden] { display: none; }
+.party .cta { margin-top: 12px; }
+.center { text-align: center; }
+.spaced-sm { margin-top: 10px; }
+.stack { display: grid; gap: 12px; }
+.meta { color: var(--muted); font-size: .85rem; }
+
+/* Transfers lists (cambi page) */
+.transfers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.transfers li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; font-size: .95rem; }
+.transfers .role { width: 26px; height: 26px; font-size: .75rem; }
+.transfers s { opacity: .6; }
+.side.you { border-color: var(--sky); }
+
+/* Most voted, as bars */
+.bars { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.bars li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.bar-label { grid-column: 1 / -1; font-size: .95rem; }
+.bar-label s { opacity: .6; }
+.bar-track { height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--orange), #f2a58c); }
+.bar-count { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Everyone else's ballots */
+.ballots { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.ballot { border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.ballot-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+
+/* Leaderboard */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.stat { background: rgba(255, 255, 255, .1); border-radius: 12px; padding: 10px 6px; text-align: center; display: grid; gap: 2px; }
+.stat strong { font-size: 1.5rem; line-height: 1.1; }
+.stat span { font-size: .75rem; opacity: .85; }
+.board td.strong { font-weight: 900; }
+.board tr.claude td { color: var(--orange); font-weight: 800; }
+.board tr.me td { background: rgba(0, 178, 255, .1); font-weight: 800; }
+details.card summary { font-weight: 800; cursor: pointer; }

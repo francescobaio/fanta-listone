@@ -26,9 +26,10 @@ module.exports = async function vote(req, res) {
     ]);
     if (already) {
       await lib.redis([["DECR", address]]);
-      const [votes, tally] = await lib.redis([["HLEN", `${p}:votes`], ["HGETALL", `${p}:tally`]]);
+      const [votes, tally, all] = await lib.redis([["HLEN", `${p}:votes`], ["HGETALL", `${p}:tally`],
+        ["HGETALL", `${p}:votes`]]);
       return lib.send(res, 409, { error: "already_voted", mine: JSON.parse(already), votes,
-        reveal: lib.revealDue() ? lib.reveal(tally, votes) : undefined });
+        reveal: lib.reveal(tally, votes, all, voter) });
     }
     if (used > lib.MAX_VOTES_PER_ADDRESS) {
       await lib.redis([["DECR", address]]);
@@ -48,10 +49,10 @@ module.exports = async function vote(req, res) {
     };
     const writes = [["HSET", `${p}:votes`, voter, JSON.stringify(entry)]];
     for (const t of entry.transfers) writes.push(["HINCRBY", `${p}:tally`, lib.transferKey(t), 1]);
-    writes.push(["HLEN", `${p}:votes`], ["HGETALL", `${p}:tally`]);
+    writes.push(["HLEN", `${p}:votes`], ["HGETALL", `${p}:tally`], ["HGETALL", `${p}:votes`]);
     const results = await lib.redis(writes);
-    const [votes, tally] = results.slice(-2);
-    return lib.send(res, 200, { ok: true, mine: entry, votes, reveal: lib.revealDue() ? lib.reveal(tally, votes) : undefined });
+    const [votes, tally, all] = results.slice(-3);
+    return lib.send(res, 200, { ok: true, mine: entry, votes, reveal: lib.reveal(tally, votes, all, voter) });
   } catch (err) {
     return lib.send(res, 503, { error: "database", detail: err.message });
   }

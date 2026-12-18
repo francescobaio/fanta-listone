@@ -1,5 +1,5 @@
-/* Can you beat Claude? The page, in Italian: pick up to three transfers on a real squad, vote,
- * then see Claude's transfers once the market has closed. */
+/* Can you beat Claude? The voting page, in Italian: pick up to three transfers on a real squad and vote.
+ * After voting, cambi.html shows Claude's and everyone else's transfers. */
 (function () {
   "use strict";
 
@@ -18,50 +18,11 @@
   const Rules = window.ChallengeRules;
   const state = { data: null, moves: [], server: null, voted: null, selling: null, tab: "P" };
 
-  /* ---------- helpers ---------- */
-
-  function el(tag, attrs, ...children) {
-    const node = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs || {})) {
-      if (v === false || v == null) continue;
-      if (k === "class") node.className = v;
-      else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
-      else node.setAttribute(k, v === true ? "" : v);
-    }
-    for (const child of children.flat()) {
-      if (child == null || child === false) continue;
-      node.append(child instanceof Node ? child : document.createTextNode(String(child)));
-    }
-    return node;
-  }
-  const $ = (id) => document.getElementById(id);
-  const signed = (n) => (n > 0 ? `+${n}` : String(n));
-  const when = (iso) => new Date(iso).toLocaleString("it-IT",
-    { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-
-  function left(iso) {
-    const ms = new Date(iso) - new Date();
-    if (ms <= 0) return null;
-    const h = Math.floor(ms / 3600000);
-    const d = Math.floor(h / 24);
-    if (d >= 1) return `${d}g ${h % 24}h`;
-    const m = Math.floor((ms % 3600000) / 60000);
-    return h ? `${h}h ${m}m` : `${m} minuti`;
-  }
-
-  function voterId() {
-    let id = localStorage.getItem("fanta-listone-voter");
-    if (!id) {
-      id = crypto.randomUUID();
-      localStorage.setItem("fanta-listone-voter", id);
-    }
-    return id;
-  }
+  const { el, $, signed, when, left, voterId } = window.Fanta;
 
   const check = (moves) => Rules.validate(state.data, moves);
   const moveOf = (name) => state.moves.find((m) => Rules.key(m.out) === Rules.key(name));
   const poolPlayer = (name) => state.data.pool.find((p) => Rules.key(p.name) === Rules.key(name));
-  const revealOpen = () => !state.data.reveal_after || new Date() >= new Date(state.data.reveal_after);
 
   /* ---------- header and lock ---------- */
 
@@ -69,20 +30,18 @@
     const d = state.data;
     const s = state.server;
     $("subtitle").textContent = `Sfida sui cambi della ${d.matchday}ª giornata di Serie A ⚽`;
-    const revealed = Boolean(s && s.reveal);
-    $("lock").classList.toggle("open", revealed);
-    $("lock-title").textContent = revealed ? "Ecco i cambi di Claude 👇" : `Claude ha già scelto i suoi ${d.max_transfers} cambi 🔒`;
-    let sub;
-    if (revealed) sub = "Confrontali con i tuoi qui sotto.";
-    else if (state.voted) sub = `Hai votato! Si sbloccano alla chiusura del mercato, ${when(d.reveal_after)}.`;
-    else sub = "Fai i tuoi e votali: poi scopri i suoi.";
-    $("lock-sub").textContent = sub;
+    const unlocked = Boolean(state.voted || (s && s.closed));
+    $("lock").classList.toggle("open", unlocked);
+    $("lock-title").textContent = unlocked ? "Cambi di Claude sbloccati 🔓" : `Claude ha già scelto i suoi ${d.max_transfers} cambi 🔒`;
+    $("lock-sub").textContent = unlocked ? "Guarda cosa ha scelto lui e cosa hanno scelto gli altri."
+      : "Fai i tuoi e vota: subito dopo vedi i suoi e quelli di tutti.";
+    $("lock-link").hidden = !unlocked;
 
     const closesIn = left(d.voting_closes);
     let countdown = "";
     if (!s || s.error) countdown = "Voto non ancora attivo";
-    else if (s.open && closesIn) countdown = `⏳ Il voto chiude tra ${closesIn}`;
-    else if (s.closed) countdown = "Voto chiuso";
+    else if (s.open && closesIn) countdown = `⏳ Chiude con il mercato: ${when(d.voting_closes)} (tra ${closesIn})`;
+    else if (s.closed) countdown = "Voto chiuso: si aspettano i voti della giornata";
     else if (d.voting_opens) countdown = `Il voto apre ${when(d.voting_opens)}`;
     $("countdown").textContent = countdown;
     $("votes-chip").textContent = s && typeof s.votes === "number" ? `🗳️ ${s.votes} ${s.votes === 1 ? "voto" : "voti"}` : "";
@@ -158,15 +117,9 @@
     $("vote-card").hidden = Boolean(state.voted);
     $("vote-button").disabled = !(s && s.open) || Boolean(state.voted);
     const cta = $("bar-cta");
-    cta.textContent = state.voted ? (s && s.reveal ? "Claude ›" : "Votato ✓") : "Vota ›";
-    cta.setAttribute("href", state.voted ? (s && s.reveal ? "#reveal" : "#party") : "#vote-card");
+    cta.textContent = state.voted ? "Cambi di tutti ›" : "Vota ›";
+    cta.setAttribute("href", state.voted ? "/cambi" : "#vote-card");
     $("party").hidden = !state.voted;
-    if (state.voted) {
-      $("party-text").textContent = revealOpen()
-        ? "Scorri giù: ecco i tuoi cambi contro quelli di Claude."
-        : `I cambi di Claude si sbloccano alla chiusura del mercato, ${when(state.data.reveal_after)}. ` +
-          "Torna qui a vedere chi ha scelto meglio!";
-    }
   }
 
   function renderAll() {
@@ -176,7 +129,6 @@
     renderSquad();
     renderMoves();
     renderVote();
-    renderReveal();
   }
 
   /* ---------- picking a replacement ---------- */
@@ -263,7 +215,8 @@
       if (response.ok || body.error === "already_voted") {
         state.voted = body.mine;
         state.moves = body.mine.transfers.slice();
-        state.server = Object.assign({}, state.server, { reveal: body.reveal, votes: body.votes });
+        state.server = Object.assign({}, state.server, { votes: body.votes });
+        localStorage.setItem("fanta-listone-nick", body.mine.nick);
         showMessage("");
         renderAll();
         $("party").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -291,83 +244,20 @@
     }
   }
 
-  /* ---------- reveal and results ---------- */
-
-  function side(title, cls, plan, mine) {
-    const box = el("div", { class: `side ${cls}` }, el("h3", {}, title));
-    if (!plan) {
-      box.append(el("p", { class: "hint" }, "Non ha ancora scelto."));
-      return box;
-    }
-    const transfers = plan.transfers || [];
-    const mineKeys = new Set((mine || []).map((m) => Rules.transferKey(m)));
-    if (!transfers.length) box.append(el("p", {}, "Nessun cambio."));
-    else {
-      box.append(el("ul", {}, transfers.map((m) => el("li", {}, `${m.out} → `, el("strong", {}, m.in),
-        mine && cls !== "you" && mineKeys.has(Rules.transferKey(m)) ? el("span", { class: "same" }, "🤝 come te") : null,
-        m.why ? el("span", { class: "why" }, m.why) : null))));
-    }
-    box.append(el("p", { class: "hint" }, `Crediti finali: ${check(transfers.map((m) => ({ out: m.out, in: m.in }))).credits}`));
-    return box;
-  }
-
-  function renderReveal() {
-    const box = $("reveal");
-    const reveal = state.server && state.server.reveal;
-    box.hidden = !reveal;
-    if (!reveal) return;
-    const mine = state.voted ? state.voted.transfers : null;
-    const pop = reveal.popular;
-    box.replaceChildren(
-      el("h2", {}, state.voted ? "Tu contro Claude" : "I cambi di Claude"),
-      el("div", { class: "versus" },
-        mine ? side("🧑 Tu", "you", { transfers: mine }) : null,
-        side("🤖 Claude", "claude", reveal.claude, mine),
-        side("👔 Il manager della squadra", "manager", reveal.manager, mine)),
-      pop.transfers.length ? el("h2", { class: "spaced" }, "🔥 I cambi più votati") : null,
-      pop.transfers.length ? el("ol", { class: "popular" }, pop.transfers.map((m) =>
-        el("li", {}, `${m.out} → `, el("strong", {}, m.in), ` · ${m.votes} su ${pop.votes}`))) : null);
-  }
-
-  async function renderResults() {
-    try {
-      const response = await fetch("data/results.json", { cache: "no-store" });
-      if (!response.ok) return;
-      const last = ((await response.json()).matchdays || []).slice(-1)[0];
-      if (!last) return;
-      $("results").replaceChildren(
-        el("h2", {}, `🏆 Classifica della ${last.matchday}ª giornata`),
-        el("table", {},
-          el("thead", {}, el("tr", {}, el("th", {}, "#"), el("th", {}, "Chi"), el("th", { class: "num" }, "Punti"))),
-          el("tbody", {}, last.ranking.map((r) => el("tr", { class: r.who === "Claude" ? "claude" : "" },
-            el("td", {}, r.rank), el("td", {}, r.who === "Manager" ? "Il manager" : r.who),
-            el("td", { class: "num" }, r.points))))),
-        el("p", { class: "hint" }, "Punti della formazione migliore che la rosa dopo i cambi poteva schierare, con i voti ufficiali."));
-      $("results").hidden = false;
-    } catch (err) {
-      /* no results yet */
-    }
-  }
-
   async function loadServer() {
-    try {
-      const response = await fetch(`/api/state?voter=${encodeURIComponent(voterId())}`, { cache: "no-store" });
-      state.server = await response.json();
-      if (state.server.mine) {
-        state.voted = state.server.mine;
-        state.moves = state.voted.transfers.slice();
-      }
-    } catch (err) {
-      state.server = null;
+    state.server = await window.Fanta.loadState();
+    if (state.server && state.server.mine) {
+      state.voted = state.server.mine;
+      state.moves = state.voted.transfers.slice();
     }
   }
 
   async function start() {
-    state.data = await (await fetch("data/challenge.json", { cache: "no-store" })).json();
+    state.data = await window.Fanta.loadChallenge();
+    $("nick").value = localStorage.getItem("fanta-listone-nick") || "";
     renderAll();
     await loadServer();
     renderAll();
-    renderResults();
     $("vote-form").addEventListener("submit", submit);
     $("nick").addEventListener("input", renderSteps);
     $("share").addEventListener("click", share);

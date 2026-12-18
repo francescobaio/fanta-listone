@@ -148,26 +148,17 @@ test("a database failure is reported, not hidden", async () => {
   assert.equal(res.body.error, "database");
 });
 
-test("before the market closes, a voter's vote is saved but the picks stay locked", async () => {
-  fresh({ reveal_after: "2098-06-01T00:00:00Z" });
-
-  const res = await call(vote, { method: "POST", body: ballot() });
-  const later = await call(state, { query: { voter: VOTER } });
-
-  assert.equal(res.statusCode, 200);
-  assert.equal(res.body.reveal, undefined);
-  assert.equal(res.body.votes, 1);
-  assert.equal(later.body.reveal, undefined);
-  assert.equal(later.body.mine.nick, "Tester");
-});
-
-test("after the market closes, voters see the picks while voting is still open", async () => {
-  fresh({ reveal_after: "2000-01-01T00:00:00Z" });
+test("after voting, a voter sees everyone else's transfers, newest first, without voter ids", async () => {
+  fresh();
+  await call(vote, { method: "POST", body: ballot({ voter: OTHER, nick: "Early", transfers: [] }), address: "10.0.0.2" });
+  await new Promise((r) => setTimeout(r, 5));
+  await call(vote, { method: "POST", body: ballot({ voter: "33333333-3333-4333-8333-333333333333", nick: "Late" }), address: "10.0.0.3" });
   await call(vote, { method: "POST", body: ballot() });
 
-  const mine = await call(state, { query: { voter: VOTER } });
-  const other = await call(state, { query: { voter: OTHER } });
+  const res = await call(state, { query: { voter: VOTER } });
 
-  assert.deepEqual(mine.body.reveal.claude, fixtures.picks.claude);
-  assert.equal(other.body.reveal, undefined);
+  const others = res.body.reveal.others;
+  assert.deepEqual(others.map((o) => o.nick), ["Late", "Early"]);
+  assert.deepEqual(others[0].transfers, [{ out: "Fwd Two", in: "Fwd Cheap" }]);
+  assert.ok(!JSON.stringify(others).includes(OTHER), "a voter id leaked into the reveal");
 });

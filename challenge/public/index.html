@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
   <script src="rules.js" defer></script>
+  <script src="common.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -25,6 +26,10 @@
   </header>
 
   <main>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="/" aria-current="page">⚽ Gioca</a><a href="/cambi">👀 Cambi</a><a href="/classifica">🏆 Classifica</a>
+    </nav>
+
     <section class="card lock" id="lock">
       <div class="lock-head">
         <span class="avatar" aria-hidden="true">🤖</span>
@@ -35,6 +40,7 @@
       </div>
       <div class="blurred" aria-hidden="true"><span></span><span></span><span></span></div>
       <p class="chip-row"><span class="chip" id="countdown"></span><span class="chip" id="votes-chip"></span></p>
+      <a class="cta lock-link" id="lock-link" href="/cambi" hidden>Vedi i cambi di Claude e di tutti 👀</a>
     </section>
 
     <ol class="steps" aria-label="Passaggi">
@@ -71,20 +77,21 @@
     <section class="card party" id="party" hidden>
       <p class="party-emoji" aria-hidden="true">🎉</p>
       <h2>Voto registrato!</h2>
-      <p id="party-text"></p>
+      <p>Ora scopri cosa ha scelto Claude e cosa hanno scelto gli altri. Dopo la giornata, la classifica dice chi aveva ragione.</p>
+      <a class="cta" href="/cambi">Vedi i cambi di tutti 👀</a>
       <button type="button" class="cta secondary" id="share">Sfida un amico 📲</button>
     </section>
 
-    <section class="card" id="reveal" hidden></section>
-    <section class="card" id="results" hidden></section>
 
     <details class="card rules">
       <summary>Come funziona</summary>
       <ol>
         <li>Tocca un giocatore per venderlo e scegli chi comprare, nello stesso ruolo. Si compra e si vende alla quotazione attuale.</li>
         <li>Fino a 3 cambi. I crediti alla fine non possono andare sotto zero. Puoi anche non cambiare nessuno.</li>
-        <li>I cambi di Claude sono fissati prima che si apra il voto: qui sotto c'è la loro impronta, così nessuno può cambiarli dopo. Si vedono dopo che hai votato, quando il mercato è chiuso.</li>
+        <li>Il voto chiude quando chiude il mercato. Appena hai votato vedi i cambi di Claude e quelli di tutti gli altri.</li>
+        <li>I cambi di Claude sono fissati prima che si apra il voto: qui sotto c'è la loro impronta, così nessuno può cambiarli dopo.</li>
         <li>Dopo la giornata vince la rosa che, con i voti ufficiali, avrebbe schierato la formazione migliore. Claude gioca con le stesse regole.</li>
+        <li>Punti in classifica come in Formula 1: 25 al primo, poi 18, 15, 12, 10, 8, 6, 4, 2, 1. Si sommano giornata dopo giornata.</li>
       </ol>
       <p class="commit" id="commit"></p>
     </details>

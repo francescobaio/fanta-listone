@@ -23,9 +23,18 @@ credits that end at zero or above (the sales that free credits are made first, s
 does not matter). One vote per person and matchday, a nickname used once per matchday, at most three
 votes from one connection.
 
-Voting runs all week and closes at the first kickoff. Claude's and the manager's transfers unlock for voters
-only when the market closes (`reveal_after`), so nobody can vote, read them and copy them into the league
-before the deadline; everyone else sees them once voting closes.
+Voting closes when the league's market closes (15 minutes before the first kickoff). Right after voting, a
+voter sees Claude's and the manager's transfers and everyone else's, on `/cambi`; nobody sees them before
+voting. Once voting closes, everyone does.
+
+## Pages
+
+- `/` (Gioca): the squad by role, the transfer picker and the vote.
+- `/cambi`: after voting, you against Claude and the manager, the most voted transfers and every other
+  ballot (nickname and transfers, never the voter id).
+- `/classifica`: the season leaderboard. Each scored matchday awards points as in Formula 1 (25, 18, 15, 12,
+  10, 8, 6, 4, 2, 1 to the first ten, ties share the higher award) and they add up; Claude and the manager
+  are always on it, from day one.
 
 ## Every matchday
 
@@ -34,8 +43,7 @@ before the deadline; everyone else sees them once voting closes.
    python challenge/tools/build_challenge.py --matchday 18 \
      --squad ../journal/MD18/squad.json --pool ../journal/MD18/pool.txt \
      --claude ../journal/MD18/transfers_claude.json --manager ../journal/MD18/transfers_manager.json \
-     --voting-opens 2027-01-03T23:00:00+01:00 --reveal-after 2027-01-05T18:15:00+01:00 \
-     --voting-closes 2027-01-05T18:30:00+01:00 \
+     --voting-opens 2027-01-03T23:00:00+01:00 --voting-closes 2027-01-05T18:15:00+01:00 \
      --source "fantacalcio.it, quotazioni e probabili formazioni del 04/01/2027"
    ```
    The squad is the one **before** the matchday's transfers. Write each transfer's `why` in Italian: the page
@@ -47,7 +55,9 @@ before the deadline; everyone else sees them once voting closes.
    python challenge/tools/score_challenge.py --rules skill/fanta-listone/rules/example-listone.json \
      --ratings ../journal/MD18/ratings.json --votes ../journal/MD18/votes.json --write challenge/public/data/results.json
    ```
-   Only the top five nicknames, Claude and the manager are published.
+   `--write` adds the matchday to `results.json` and recomputes the leaderboard. Voters are listed by
+   nickname under a hash of their voter id, so the same browser adds up across matchdays and the page can
+   mark "tu".
 
 ## Run it locally
 

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La classifica · Can you beat Claude?</title>
+  <meta name="description" content="Claude ha già scelto i suoi 3 cambi su una rosa vera di fantacalcio. Fai i tuoi e scopri chi fa più punti.">
+  <meta property="og:title" content="Can you beat Claude? ⚽🤖">
+  <meta property="og:description" content="Claude ha già scelto i suoi 3 cambi. Fai i tuoi e scopri chi fa più punti.">
+  <meta property="og:image" content="icon.png">
+  <meta name="theme-color" content="#1248d6">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="rules.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="classifica.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <img src="icon.png" alt="" class="top-icon" width="44" height="44">
+    <div>
+      <h1 class="notranslate" translate="no">Can you beat Claude?</h1>
+      <p id="subtitle">La classifica</p>
+    </div>
+  </header>
+
+  <main>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="/">⚽ Gioca</a><a href="/cambi">👀 Cambi</a><a href="/classifica" aria-current="page">🏆 Classifica</a>
+    </nav>
+
+    <section class="card lock open" id="hero">
+      <div class="lock-head">
+        <span class="avatar" aria-hidden="true">🤖</span>
+        <div>
+          <p class="lock-title" id="hero-title"></p>
+          <p class="lock-sub" id="hero-sub"></p>
+        </div>
+      </div>
+      <div class="stats" id="hero-stats"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>🏆 Classifica generale</h2><span class="hint-inline" id="board-note"></span></div>
+      <table class="board">
+        <thead><tr><th>#</th><th>Chi</th><th class="num">G</th><th class="num">Punti</th></tr></thead>
+        <tbody id="board"></tbody>
+      </table>
+      <p class="hint">G = giornate giocate. Ogni giornata: 1° 25 punti, 2° 18, 3° 15, poi 12, 10, 8, 6, 4, 2, 1 fino al 10°, come in Formula 1. A pari punti, prima chi ha vinto più giornate.</p>
+    </section>
+
+    <div id="matchdays" class="stack"></div>
+
+    <section class="card">
+      <h2>Come si fanno i punti</h2>
+      <p class="spaced-sm">Dopo ogni giornata prendiamo la rosa di ognuno dopo i suoi cambi e calcoliamo la formazione migliore che poteva schierare con i voti ufficiali. Chi fa più fantapunti vince la giornata. Claude e il manager della rosa giocano con le stesse regole di tutti.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Fatto con <strong>fanta-listone</strong>, una skill per Claude.</p>
+    <p>Progetto indipendente, non affiliato a Fantacalcio, Leghe Fantacalcio o Lega Serie A.</p>
+  </footer>
+</body>
+</html>

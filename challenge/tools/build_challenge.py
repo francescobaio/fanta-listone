@@ -4,8 +4,7 @@
 Usage:
   python challenge/tools/build_challenge.py --matchday 17 --squad squad.json --pool pool.txt \
       --claude transfers_claude.json [--manager transfers_manager.json] \
-      --voting-opens 2026-12-21T09:00:00+01:00 --reveal-after 2027-01-02T12:15:00+01:00 \
-      --voting-closes 2027-01-02T12:30:00+01:00 --source "fantacalcio.it quotazioni, 18/12"
+      --voting-closes 2027-01-02T12:15:00+01:00 --source "fantacalcio.it quotazioni, 18/12"
 
 Writes challenge/public/data/challenge.json (public: squad, pool, times, a hash of Claude's picks) and
 challenge/picks/current.json (served only after someone votes). The pool file has one player per entry,
@@ -54,7 +53,7 @@ def number(x):
     return int(x) if float(x).is_integer() else float(x)
 
 
-def build(squad, pool, claude, manager, matchday, voting_closes, voting_opens, source, now, reveal_after=None):
+def build(squad, pool, claude, manager, matchday, voting_closes, voting_opens, source, now):
     players, owned, renamed = [], set(), {}
     for p in squad["players"]:
         match = next((q for q in pool if same_player(p, q)), None)
@@ -93,7 +92,6 @@ def build(squad, pool, claude, manager, matchday, voting_closes, voting_opens, s
         "max_transfers": MAX_TRANSFERS,
         "voting_opens": voting_opens,
         "voting_closes": voting_closes,
-        "reveal_after": reveal_after,
         "claude_picks_sha256": commitment,
         "claude_picks_published_at": now,
         "source": source,
@@ -110,10 +108,8 @@ def main():
     ap.add_argument("--pool", required=True)
     ap.add_argument("--claude", required=True)
     ap.add_argument("--manager")
-    ap.add_argument("--voting-closes", required=True, help="first kickoff, ISO 8601 with offset")
+    ap.add_argument("--voting-closes", required=True, help="the league's market close, ISO 8601 with offset")
     ap.add_argument("--voting-opens", help="when voting opens, ISO 8601 with offset; omit to open at once")
-    ap.add_argument("--reveal-after", help="market close, ISO 8601 with offset: Claude's and the manager's picks "
-                    "stay hidden until then, even from voters; omit only once the market has closed")
     ap.add_argument("--source", required=True, help="where prices and the pool come from, with the date")
     ap.add_argument("--out", default=str(ROOT))
     args = ap.parse_args()
@@ -122,7 +118,7 @@ def main():
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     data, picks = build(load(args.squad), read_pool(args.pool), load(args.claude),
                         load(args.manager) if args.manager else None, args.matchday,
-                        args.voting_closes, args.voting_opens, args.source, now, args.reveal_after)
+                        args.voting_closes, args.voting_opens, args.source, now)
     out = Path(args.out)
     (out / "public" / "data").mkdir(parents=True, exist_ok=True)
     (out / "picks").mkdir(parents=True, exist_ok=True)
