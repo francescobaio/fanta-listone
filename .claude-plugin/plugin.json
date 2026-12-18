@@ -1,0 +1,14 @@
+{
+  "name": "fanta-listone",
+  "version": "0.1.0",
+  "description": "Your fantacalcio assistant coach for listone leagues with transfers: fresh news, a verification card for every player, plans and lineups checked against your league's rules",
+  "author": {
+    "name": "Francesco Baiocchi",
+    "url": "https://github.com/francescobaio"
+  },
+  "homepage": "https://github.com/francescobaio/fanta-listone",
+  "repository": "https://github.com/francescobaio/fanta-listone",
+  "license": "MIT",
+  "keywords": ["fantacalcio", "fantasy-football", "serie-a", "listone", "transfers", "lineup"],
+  "skills": ["./skill/fanta-listone"]
+}

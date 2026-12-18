@@ -22,6 +22,25 @@ lineup with bench order and captain, and a list of what it could not verify.
 Built for **listone** leagues: no auction, every manager can own the same players, prices follow the official
 quotation, and every matchday allows a few transfers. Many large leagues on Leghe Fantacalcio play this way.
 
+## Can you beat Claude?
+
+<img src="docs/challenge.png" alt="The challenge page on a phone: the squad by role, one transfer made" width="300" align="right">
+
+Every matchday Claude picks its three transfers on a real squad and locks them before anyone votes: the page
+shows a SHA-256 fingerprint of the picks. Then anyone can make their own transfers on the same squad, right
+from the phone:
+
+**[can-you-beat-claude.vercel.app](https://can-you-beat-claude.vercel.app)** (in Italian)
+
+1. Tap a player to sell him and pick who to buy, in the same role, at today's price.
+2. Send your transfers before the market closes. Then you see Claude's picks and everyone else's.
+3. After the matchday, every squad is scored by the best lineup it could have fielded with the official
+   ratings. The leaderboard adds up the points over the season.
+
+The page, the API and the scoring live in [`challenge/`](challenge/).
+
+<br clear="right">
+
 ## One message before the deadline
 
 > 📷 *screenshot of the market page* &nbsp;·&nbsp; "Mercato aperto, ho 3 cambi: cosa faccio?"
@@ -90,20 +109,30 @@ flowchart LR
 
 ## Get started
 
-You need a Claude account (the free plan works) with code execution turned on. No server, no API key, no
-Python on your computer.
+**In Claude Code**, type:
+
+```
+/plugin install fanta-listone --marketplace francescobaio/fanta-listone
+```
+
+Answer `y`, pick a scope (user, to have it in every project), and it is active at once.
+
+**In the Claude app** (web, desktop or phone; the free plan works), it takes three steps. No server, no API key,
+no Python on your computer.
+
+<img src="docs/tutorial.gif" alt="Five steps: download the zip, turn on code execution, upload the skill, send your squad, get a checked answer" width="720">
 
 1. Download `fanta-listone.zip` from the [latest release](../../releases/latest). Don't unzip it.
-2. In Claude, open **Settings → Capabilities** and turn on **Code execution and file creation**.
-3. Open **Customize → Skills**, press **+**, choose **Upload a skill** and pick the zip.
+2. Open **Settings → Capabilities** and turn on **Code execution and file creation** (on some plans it is
+   called *Create and edit files*).
+3. Open **Customize → Skills**, press **+**, choose **Create skill → Upload a skill** and pick the zip.
 
 <details>
-<summary>Claude Code, or building the zip yourself</summary>
+<summary>Building the zip yourself</summary>
 
 ```bash
 git clone https://github.com/francescobaio/fanta-listone
-ln -s "$PWD/fanta-listone/skill/fanta-listone" your-project/.claude/skills/fanta-listone
-./fanta-listone/build-zip.sh    # the same zip as the release, for claude.ai
+./fanta-listone/build-zip.sh    # the same zip as the release
 ```
 </details>
 
@@ -132,7 +161,7 @@ hindsight. Wrong or stale news is counted too.
 | Matchday | Claude | Manager | Best in hindsight | Wrong news | Notes |
 |---|---|---|---|---|---|
 | 16 | | | | | baseline, advice given without the skill |
-| 17 | | | | | dry run two weeks early: verification cards accepted last matchday's lineups |
+| 17 | | | | | first matchday advised with the skill |
 
 Points are filled in only after the real ratings are out.
 
@@ -163,10 +192,11 @@ python -m pytest tests/unit # the fast layer
 - **Unit** (`tests/unit`): the rule checks and the scoring, in memory.
 - **End-to-end** (`tests/e2e`): the scripts run as Claude runs them, on the examples shipped in the skill.
 
-The icon and the banner are drawn by `tools/make_icon.py` and `tools/make_banner.py`. Every change goes through
+The icon, the banner and the tutorial GIF are drawn by `tools/make_icon.py`, `tools/make_banner.py` and
+`tools/make_tutorial.py`. Every change goes through
 a pull request; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE). fanta-listone is an independent project, not affiliated with Fantacalcio, Leghe Fantacalcio
-or Lega Serie A. News and data belong to their sources: the skill reads them, it does not redistribute them.
+[MIT](LICENSE). fanta-listone is an independent project, not affiliated with Anthropic, Fantacalcio, Leghe
+Fantacalcio or Lega Serie A. News and data belong to their sources: the skill reads them, it does not redistribute them.
