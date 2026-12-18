@@ -29,8 +29,10 @@ For every player you recommend to buy or to start, fill a card from **this match
   "status": "available | doubtful | injured | suspended | left_serie_a",
   "starting": "sure | likely | doubtful | bench | out",
   "minutes_last_3": [90, 90, 84],
-  "news": "<one line: e.g. penalty taker, back from injury, one booking from a ban>",
-  "sources": [{"site": "<site and page>", "date": "YYYY-MM-DD"}, {"site": "...", "date": "YYYY-MM-DD"}]
+  "one_booking_from_ban": false,
+  "news": "<one line: e.g. penalty taker, back from injury>",
+  "sources": [{"site": "<site and page>", "date": "YYYY-MM-DD", "matchday": 17},
+              {"site": "...", "date": "YYYY-MM-DD", "matchday": 17}]
 }
 ```
 
@@ -38,9 +40,12 @@ For every player you recommend to buy or to start, fill a card from **this match
 - **Status**: from the injury and suspension list of this matchday and the Giudice Sportivo statement.
 - **Starting**: from at least two probable lineups of this matchday.
 - **Minutes**: from the last three matchdays, to tell a starter from someone who came on late.
-- **Sources**: at least two, each with the date of the page, the newest no more than three days before `as_of`.
+- **One booking from a ban** (diffidato): from this matchday's list of players on a booking warning. A yellow card rules him out of the next matchday, so weigh it when you buy him or make him captain.
+- **Sources**: at least two **about this matchday**, each with the date of the page and the matchday it covers, the newest no more than three days before `as_of`. A page from today about last matchday's lineups does not count.
 
-The rulebook's `verification` block sets these limits. Put the cards in the transfer plan (inside each `in`) and in the lineup (`verified`, keyed by name), with `as_of` set to today. The script rejects a missing card, a single source, old sources, a club mismatch, an unavailable player and a player who will not start; it warns about doubtful ones.
+The rulebook's `verification` block sets these limits. Put the cards in the transfer plan (inside each `in`) and in the lineup (`verified`, keyed by name), with `as_of` set to today and `matchday` set to the matchday the proposal is for. The script rejects a missing card, a single source, old sources, sources about another matchday, a club mismatch, an unavailable player, a player who will not start and a card that does not say whether he is one booking from a ban; it warns about doubtful players and players one booking from a ban.
+
+**Too early for this matchday's news?** Probable lineups come out two or three days before a matchday. If the user asks earlier, say so, give a plan built on the latest news you have, mark it `"provisional": true` and tell the user when to ask again. `check.py` then answers `VALID (PROVISIONAL ...)` and lists every card that rests on another matchday. Never present a provisional plan as final.
 
 Check the user's own squad the same way: one injury list and one page of probable lineups per match cover every player you own. Do this before planning, so you sell the right players.
 
@@ -83,7 +88,7 @@ Sources: <site - date/time of the page>, ...
 
 PLAN A (recommended) - credits: X -> Y
 1. Out <name> (<club>, price) -> In <name> (<club>, price)  [balance ±n]
-   Verified: <club>, <available/doubtful>, starter <sure/likely> (<site dd/mm>, <site dd/mm>), minutes <90, 90, 84>
+   Verified: <club>, <available/doubtful>, starter <sure/likely> (<site dd/mm>, <site dd/mm>), minutes <90, 90, 84>[, diffidato]
    Why: fantamedia a vs b, <news>, next: <opp1 (H/A)>, <opp2>, <opp3>
 2. ...
 Checked: squad 3-8-8-6, final credits Y

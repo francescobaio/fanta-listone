@@ -1,68 +1,19 @@
-<p align="center">
-  <img src="docs/icon.png" alt="" width="112">
-</p>
+<img src="docs/banner.png" alt="fanta-listone: your fantacalcio assistant coach, powered by Claude">
 
-<h1 align="center">fanta-listone</h1>
+[![CI](https://github.com/francescobaio/fanta-listone/actions/workflows/ci.yml/badge.svg)](https://github.com/francescobaio/fanta-listone/actions/workflows/ci.yml)
+[![Claude skill](https://img.shields.io/badge/Claude-skill-d97757)](https://claude.ai)
+![Serie A 2026/27](https://img.shields.io/badge/Serie%20A-2026%2F27-1248d6)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1248d6)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-<p align="center"><b>Your fantacalcio assistant coach, powered by Claude.</b><br>
-Fresh news, checked numbers and a written method for every transfer window and every lineup.</p>
+A Claude skill for **listone** fantacalcio leagues with transfers: there is no auction, every manager can own
+the same players, prices follow the official quotation, and each matchday allows a few transfers. Send Claude a
+screenshot of your squad. It reads this week's news, checks that every player it suggests will actually play,
+and gives you transfer plans, a lineup and a captain that fit your league's rules.
 
-<p align="center">
-  <a href="#install">Install</a> ·
-  <a href="#use">Use</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#is-it-any-good">Is it any good?</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a>
-</p>
+## One message before the deadline
 
-<p align="center">
-  <a href="https://github.com/francescobaio/fanta-listone/actions/workflows/ci.yml"><img src="https://github.com/francescobaio/fanta-listone/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://claude.ai"><img src="https://img.shields.io/badge/Claude-skill-d97757" alt="Claude skill"></a>
-  <img src="https://img.shields.io/badge/Serie%20A-2026%2F27-1248d6" alt="Serie A 2026/27">
-  <img src="https://img.shields.io/badge/python-3.10%2B-1248d6" alt="Python 3.10+">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-</p>
-
-It is Friday afternoon. The market closes at 18:15, the first match kicks off at 18:30, and you have three
-transfers. A player you own got injured on Wednesday, another one might be benched, and you are not sure who
-takes the penalties at the club you want to buy from. You open six tabs of probable lineups, two of which turn
-out to be from last season.
-
-Asking a chatbot does not fix it. It answers from memory: it suggests players who left Serie A a year ago,
-forgets your budget, and builds a lineup with four midfielders in a 3-5-2.
-
-**fanta-listone teaches Claude to do it properly.** It reads this week's news and checks the date of every
-source. It weighs the next five fixtures, treats your credits as a resource, and only fields players who will
-actually start. Before you see a proposal, a script checks it against your league's rules. You get three
-transfer plans, a lineup with bench order and captain, and a list of what it could not verify.
-
-Built for **listone** leagues: no auction, every manager can own the same players, prices follow the official
-quotation, and every matchday allows a few transfers. Many large leagues on Leghe Fantacalcio play this way.
-
-## How it works
-
-```mermaid
-sequenceDiagram
-    participant You
-    participant Claude
-    participant W as The web
-    participant C as check.py
-    You->>Claude: screenshot of your squad + "consigliami i cambi"
-    Claude->>W: injuries, suspensions, probable lineups, fixtures, form
-    W-->>Claude: pages, each checked for season and date
-    Note over Claude: weighs the next 5 matchdays, credits and starters
-    Claude->>C: plan A, plan B, plan C
-    C-->>Claude: plan B is 4 credits short
-    Claude->>C: fixed plan B
-    C-->>Claude: all valid
-    Claude->>You: 3 plans, lineup, captain, sources, what is unverified
-```
-
-Claude does the reasoning, like an experienced manager would. Code only does what code is good at: the sums
-and the rules. There is no black-box model and no optimizer: every suggestion comes with the numbers and the
-sources behind it, so you can disagree.
-
-## What an answer looks like
+> 📷 *screenshot of the market page* &nbsp;·&nbsp; "Mercato aperto, ho 3 cambi: cosa faccio?"
 
 ```
 MATCHDAY 17 · market closes Fri 18:15 · lineup due Fri 18:29
@@ -87,88 +38,108 @@ Risks: Def Echo one booking from a ban (costs the fair play bonus)
 Not verified: Mid Oscar's fitness, the last update is from Wednesday
 ```
 
-<sub>Fictional players and clubs. Real answers come in your language, with links to every source.</sub>
+<sub>Fictional players and clubs. Real answers come in your language, with a link to every source.</sub>
 
-## Features
+## What it checks before it answers
 
-- **Never recommends a player it has not checked.** Every player to buy or to field needs a verification
-  card: current club, available or not, sure starter or not, minutes in the last three games, and two dated
-  sources from this matchday. No card, no recommendation: the script refuses the plan.
-- **News from this week, not from memory.** Claude searches probable lineups, injuries, suspensions and form
-  every time. It discards pages from past seasons and cross-checks two sources for every probable lineup.
-- **Never breaks your rules.** Budget, 3-8-8-6, transfers per window, allowed formations, captain and vice:
-  `check.py` rejects any plan that does not fit, and Claude fixes it before answering.
-- **Thinks in transfer windows, not in single games.** It looks five matchdays ahead with the next one
-  weighing most, buys players whose price should rise and sells before it drops.
-- **Plays the starters.** Lessons from a real league are built in: top teams all own the same stars,
-  and the title is decided by cheap reliable starters and by never fielding a player who gets no rating.
-- **Knows your league's small print.** Captain bonus on the rating, the fair play bonus, goal thresholds, two
-  competitions on the same matchday: they all change the advice.
-- **Says what it does not know.** Every answer ends with what it could not verify.
-- **Free.** It runs on your own Claude account, the free plan included. No server, no subscription, nobody
-  else sees your squad.
+| Check | How | If it fails |
+|---|---|---|
+| The player will play | A verification card per player: current club, status, starter or not, minutes in the last three games, two dated sources from this matchday | No card, no recommendation: `check.py` rejects the plan |
+| The news is current | Season and date of every page; two probable lineups per match | Old pages are discarded, gaps are listed under *Not verified* |
+| The plan is affordable | Credits after every transfer, in order | Claude reorders or changes the plan |
+| The squad stays legal | 3-8-8-6, same-role transfers, transfers left in the window | Rejected |
+| The lineup counts | Allowed formation, bench by role, captain and vice among the starters | Rejected |
 
-## Install
+Claude does the reasoning: who to sell, who to buy, who to field. The scripts only do sums and rules. There is
+no optimizer and no hidden model, so every suggestion comes with the numbers and the sources behind it.
 
-You need a Claude account (the free plan works) with code execution turned on. Nothing else: no server,
-no API key, no Python on your computer.
+## A chatbot versus this skill
 
-On **claude.ai** (desktop or phone):
+| | Asking a chatbot | fanta-listone |
+|---|---|---|
+| Players | From memory, often a season old | From this week's pages, each one verified |
+| Probable lineups | One source, if any | Two sources per match, doubts reported |
+| Budget and roles | Often wrong | Checked by `check.py` before you see them |
+| Horizon | The next match | The next five matchdays, the next one weighing most |
+| Captain | The best-known name | A sure starter with a steady rating (the bonus follows the rating) |
+| What it does not know | Fills the gap | Lists it |
+
+## The matchday loop
+
+```mermaid
+flowchart LR
+    S[Squad screenshot] --> N[This week's news<br/>injuries · two probable lineups<br/>fixtures · form · prices]
+    N --> V[Verification card<br/>for every candidate]
+    V --> P[Plans A · B · C<br/>and a lineup]
+    P --> C{check.py}
+    C -- rejected --> P
+    C -- valid --> A[Answer with sources<br/>and what is unverified]
+    A -. after the matchday .-> R[score.py<br/>vs your lineup and the best one]
+```
+
+## Get started
+
+You need a Claude account (the free plan works) with code execution turned on. No server, no API key, no
+Python on your computer.
 
 1. Download `fanta-listone.zip` from the [latest release](../../releases/latest). Don't unzip it.
-   No release yet? Clone the repository and run `./build-zip.sh`, or take the zip from the latest
-   [CI run](../../actions/workflows/ci.yml) (artifact `fanta-listone`).
-2. In Claude, open **Settings -> Capabilities** and turn on **Code execution and file creation**.
-3. Open **Customize -> Skills**, press **+**, choose **Upload a skill** and pick the zip.
+2. In Claude, open **Settings → Capabilities** and turn on **Code execution and file creation**.
+3. Open **Customize → Skills**, press **+**, choose **Upload a skill** and pick the zip.
 
-In **Claude Code**, link the skill into your project:
+<details>
+<summary>Claude Code, or building the zip yourself</summary>
 
 ```bash
 git clone https://github.com/francescobaio/fanta-listone
 ln -s "$PWD/fanta-listone/skill/fanta-listone" your-project/.claude/skills/fanta-listone
+./fanta-listone/build-zip.sh    # the same zip as the release, for claude.ai
 ```
+</details>
 
-## Use
+Then ask in your own words:
 
-Send Claude a screenshot of your squad from the market page (with your credits) and ask in your own words:
-
-> Mercato aperto, ho 3 cambi: consigliami cosa fare.
-
-> Fammi la formazione per stasera, con capitano e vice. Gioco anche la Champions.
-
-> Conviene vendere ora il mio attaccante infortunato o aspettare?
-
-> Here is our league rulebook (PDF). Set it up and tell me which rules matter most.
+- *Mercato aperto, ho 3 cambi: consigliami cosa fare.*
+- *Fammi la formazione per stasera, con capitano e vice. Gioco anche la Champions.*
+- *Conviene vendere ora il mio attaccante infortunato o aspettare?*
+- *Here is our league rulebook (PDF). Set it up and tell me which rules matter most.*
 
 Ask for the lineup **close to the deadline**: probable lineups keep changing until the last hours.
 
-### Your league has different rules?
+## Your league's rules
 
-The bundled rulebook is [`example-listone.json`](skill/fanta-listone/rules/example-listone.json). Attach your own
-rulebook to the first message and Claude writes the same file for your league, marking what it had to infer.
-Pull requests with new rulebooks are welcome.
+The bundled rulebook is [`example-listone.json`](skill/fanta-listone/rules/example-listone.json): transfers
+per window, bench, substitutions, goal thresholds, captain table, fair play, and the verification limits.
+Attach your own rulebook to the first message and Claude writes the same file for your league, marking what it
+had to infer. Pull requests with new rulebooks are welcome.
 
-## Is it any good?
+## Season scoreboard
 
-We are finding out in public. During the 2026/27 season the skill advises one team in a large listone
-league. After every matchday `score.py` scores three lineups with the real ratings: the one Claude suggested,
-the one the manager fielded, and the best one possible in hindsight. We also count every piece of wrong or stale
-news Claude used.
+During 2026/27 the skill advises one team in a large listone league. After every matchday `score.py` scores
+three lineups with the real ratings: Claude's, the one the manager fielded, and the best one possible in
+hindsight. Wrong or stale news is counted too.
 
-| Matchday | Claude's lineup | Manager's lineup | Best in hindsight | Wrong news |
-|---|---|---|---|---|
-| 16 | baseline, before the skill | | | |
-| 17 | dry run two weeks early (see below) | | | |
+| Matchday | Claude | Manager | Best in hindsight | Wrong news | Notes |
+|---|---|---|---|---|---|
+| 16 | | | | | baseline, advice given without the skill |
+| 17 | | | | | dry run two weeks early: verification cards accepted last matchday's lineups |
 
 Points are filled in only after the real ratings are out.
 
-## Limits
+## FAQ
 
-- The advice is only as good as the news Claude finds. When a source is down or behind, it says so, but it can
-  still be wrong.
-- On the free plan, a full analysis with many searches can hit Claude's message limit.
-- Claude cannot see your league: you show it your squad with a screenshot.
-- In a large league luck matters. No tool guarantees a prize.
+**Is it free?** Yes. It runs on your own Claude account, the free plan included. On the free plan a full
+analysis with many searches can hit the message limit.
+
+**Does it see my league?** No. It only sees the screenshot you send and the public news it reads. It never buys,
+sells or sends a lineup for you.
+
+**My league has an auction, not a listone.** The lineup advice works for any Classic league. The transfer
+advice assumes listone rules: buying and selling at the current price.
+
+**Mantra?** Not yet: roles are P, D, C and A.
+
+**Can it still be wrong?** Yes. The advice is only as good as the news it finds, and luck matters in a large
+league. When a source is missing or old, the answer says so.
 
 ## Development
 
@@ -181,7 +152,8 @@ python -m pytest tests/unit # the fast layer
 - **Unit** (`tests/unit`): the rule checks and the scoring, in memory.
 - **End-to-end** (`tests/e2e`): the scripts run as Claude runs them, on the examples shipped in the skill.
 
-Every change goes through a pull request; see [CONTRIBUTING.md](CONTRIBUTING.md).
+The icon and the banner are drawn by `tools/make_icon.py` and `tools/make_banner.py`. Every change goes through
+a pull request; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

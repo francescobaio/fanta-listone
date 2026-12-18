@@ -1,6 +1,7 @@
 {
-  "_note": "Each transfer: who goes out (name as in the squad) and who comes in, with role, club, current price and a verification card from this matchday's news. Order matters: credits may never go below zero after any transfer. 'as_of' is the day the news was checked.",
+  "_note": "Each transfer: who goes out (name as in the squad) and who comes in, with role, club, current price and a verification card from this matchday's news. Order matters: credits may never go below zero after any transfer. 'as_of' is the day the news was checked, 'matchday' the matchday the transfers are for; every source names the matchday it is about.",
   "as_of": "2026-12-18",
+  "matchday": 17,
   "transfers_used": 0,
   "transfers": [
     {
@@ -22,14 +23,17 @@
           "sources": [
             {
               "site": "fantacalcio.it probabili formazioni",
-              "date": "2026-12-18"
+              "date": "2026-12-18",
+              "matchday": 17
             },
             {
               "site": "Gazzetta probabili formazioni",
-              "date": "2026-12-17"
+              "date": "2026-12-17",
+              "matchday": 17
             }
           ],
-          "news": "penalty taker"
+          "news": "penalty taker",
+          "one_booking_from_ban": false
         }
       }
     },
@@ -52,13 +56,16 @@
           "sources": [
             {
               "site": "fantacalcio.it probabili formazioni",
-              "date": "2026-12-18"
+              "date": "2026-12-18",
+              "matchday": 17
             },
             {
               "site": "Gazzetta probabili formazioni",
-              "date": "2026-12-17"
+              "date": "2026-12-17",
+              "matchday": 17
             }
-          ]
+          ],
+          "one_booking_from_ban": false
         }
       }
     }
