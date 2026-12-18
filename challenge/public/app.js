@@ -29,34 +29,24 @@
   function renderTop() {
     const d = state.data;
     const s = state.server;
-    $("subtitle").textContent = `Sfida sui cambi della ${d.matchday}ª giornata di Serie A ⚽`;
     const unlocked = Boolean(state.voted || (s && s.closed));
     $("lock").classList.toggle("open", unlocked);
-    $("lock-title").textContent = unlocked ? "Cambi di Claude sbloccati 🔓" : `Claude ha già scelto i suoi ${d.max_transfers} cambi 🔒`;
-    $("lock-sub").textContent = unlocked ? "Guarda cosa ha scelto lui e cosa hanno scelto gli altri."
-      : "Fai i tuoi e vota: subito dopo vedi i suoi e quelli di tutti.";
+    $("lock-title").textContent = unlocked ? "Hai votato ✓" : `Claude ha già fatto i suoi ${d.max_transfers} cambi. Tu?`;
+    $("lock-sub").textContent = unlocked ? "Ora puoi vedere i cambi di Claude e degli altri."
+      : `${d.matchday}ª giornata. Fai i tuoi cambi: dopo il voto vedi i suoi.`;
     $("lock-link").hidden = !unlocked;
 
     const closesIn = left(d.voting_closes);
     let countdown = "";
     if (!s || s.error) countdown = "Voto non ancora attivo";
-    else if (s.open && closesIn) countdown = `⏳ Chiude con il mercato: ${when(d.voting_closes)} (tra ${closesIn})`;
-    else if (s.closed) countdown = "Voto chiuso: si aspettano i voti della giornata";
+    else if (s.open && closesIn) countdown = `Chiude ${when(d.voting_closes)}`;
+    else if (s.closed) countdown = "Voto chiuso";
     else if (d.voting_opens) countdown = `Il voto apre ${when(d.voting_opens)}`;
     $("countdown").textContent = countdown;
-    $("votes-chip").textContent = s && typeof s.votes === "number" ? `🗳️ ${s.votes} ${s.votes === 1 ? "voto" : "voti"}` : "";
+    $("votes-chip").textContent = s && typeof s.votes === "number" ? `${s.votes} ${s.votes === 1 ? "voto" : "voti"}` : "";
     $("commit").textContent = `Cambi di Claude fissati ${when(d.claude_picks_published_at)}. ` +
       `Impronta SHA-256: ${d.claude_picks_sha256}`;
     $("footer-source").textContent = `Prezzi e giocatori: ${d.source}.`;
-  }
-
-  function renderSteps() {
-    const nickTyped = $("nick").value.trim().length >= 2;
-    const done = [state.moves.length > 0 || Boolean(state.voted), nickTyped || Boolean(state.voted), Boolean(state.voted)];
-    const current = done.indexOf(false);
-    ["step-1", "step-2", "step-3"].forEach((id, i) => {
-      $(id).className = done[i] ? "done" : i === current ? "on" : "";
-    });
   }
 
   /* ---------- squad ---------- */
@@ -117,14 +107,13 @@
     $("vote-card").hidden = Boolean(state.voted);
     $("vote-button").disabled = !(s && s.open) || Boolean(state.voted);
     const cta = $("bar-cta");
-    cta.textContent = state.voted ? "Cambi di tutti ›" : "Vota ›";
+    cta.textContent = state.voted ? "Cambi di tutti" : "Vota";
     cta.setAttribute("href", state.voted ? "/cambi" : "#vote-card");
     $("party").hidden = !state.voted;
   }
 
   function renderAll() {
     renderTop();
-    renderSteps();
     renderTabs();
     renderSquad();
     renderMoves();
@@ -147,7 +136,7 @@
     state.selling = player;
     const budget = check(state.moves).credits + player.price;
     $("sheet-kicker").textContent = `Vendi ${player.name} (${player.price}) · hai ${budget} crediti`;
-    $("sheet-title").textContent = "Chi compri al suo posto?";
+    $("sheet-title").textContent = "Chi compri?";
     const search = $("sheet-search");
     search.value = "";
     search.placeholder = `🔎 Cerca un ${ROLE_ONE[player.role]} o una squadra`;
@@ -230,19 +219,19 @@
   }
 
   async function share() {
-    const text = "Claude ha già scelto i suoi 3 cambi al fanta. Riesci a fare meglio? ⚽🤖";
-    const url = location.origin + location.pathname;
-    try {
-      if (navigator.share) {
+    const text = "Claude ha già fatto i suoi 3 cambi al fanta. Riesci a fare meglio?";
+    const url = location.origin + "/";
+    if (navigator.share) {
+      try {
         await navigator.share({ title: "Can you beat Claude?", text, url });
-        return;
+      } catch (err) {
+        /* the person closed the share sheet */
       }
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      $("share").textContent = "Link copiato ✓";
-    } catch (err) {
-      /* the person closed the share sheet */
+      return;
     }
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, "_blank", "noopener");
   }
+
 
   async function loadServer() {
     state.server = await window.Fanta.loadState();
@@ -259,7 +248,6 @@
     await loadServer();
     renderAll();
     $("vote-form").addEventListener("submit", submit);
-    $("nick").addEventListener("input", renderSteps);
     $("share").addEventListener("click", share);
     $("sheet-search").addEventListener("input", renderPicks);
     document.querySelectorAll("[data-close]").forEach((node) => node.addEventListener("click", closeSheet));

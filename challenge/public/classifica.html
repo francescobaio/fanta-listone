@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>La classifica · Can you beat Claude?</title>
   <meta name="description" content="Claude ha già scelto i suoi 3 cambi su una rosa vera di fantacalcio. Fai i tuoi e scopri chi fa più punti.">
-  <meta property="og:title" content="Can you beat Claude? ⚽🤖">
-  <meta property="og:description" content="Claude ha già scelto i suoi 3 cambi. Fai i tuoi e scopri chi fa più punti.">
-  <meta property="og:image" content="icon.png">
-  <meta name="theme-color" content="#1248d6">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://can-you-beat-claude.vercel.app/">
+  <meta property="og:title" content="Can you beat Claude?">
+  <meta property="og:description" content="Claude ha già fatto i suoi 3 cambi al fanta. Fai i tuoi e sfidalo.">
+  <meta property="og:image" content="https://can-you-beat-claude.vercel.app/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fa">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
@@ -18,50 +23,46 @@
 </head>
 <body>
   <header class="top">
-    <img src="icon.png" alt="" class="top-icon" width="44" height="44">
-    <div>
-      <h1 class="notranslate" translate="no">Can you beat Claude?</h1>
-      <p id="subtitle">La classifica</p>
-    </div>
+    <img src="icon.png" alt="" class="top-icon" width="32" height="32">
+    <h1 class="notranslate" translate="no">Can you beat Claude?</h1>
   </header>
 
   <main>
     <nav class="nav" aria-label="Sezioni">
-      <a href="/">⚽ Gioca</a><a href="/cambi">👀 Cambi</a><a href="/classifica" aria-current="page">🏆 Classifica</a>
+      <a href="/">Gioca</a><a href="/cambi">Cambi</a><a href="/classifica" aria-current="page">Classifica</a>
     </nav>
 
-    <section class="card lock open" id="hero">
-      <div class="lock-head">
-        <span class="avatar" aria-hidden="true">🤖</span>
-        <div>
-          <p class="lock-title" id="hero-title"></p>
-          <p class="lock-sub" id="hero-sub"></p>
-        </div>
-      </div>
+    <section class="intro" id="hero">
+      <p class="intro-title" id="hero-title"></p>
+      <p class="intro-sub" id="hero-sub"></p>
       <div class="stats" id="hero-stats"></div>
     </section>
 
     <section class="card">
-      <div class="card-head"><h2>🏆 Classifica generale</h2><span class="hint-inline" id="board-note"></span></div>
+      <div class="card-head"><h2>Classifica</h2><span class="hint-inline" id="board-note"></span></div>
       <table class="board">
         <thead><tr><th>#</th><th>Chi</th><th class="num">G</th><th class="num">Punti</th></tr></thead>
         <tbody id="board"></tbody>
       </table>
-      <p class="hint">G = giornate giocate. Ogni giornata i punti si dividono per posizione: l'ultimo prende 1 punto, ogni posizione più su 1 in più, il primo tanti quanti i partecipanti. A pari punti, prima chi ha vinto più giornate.</p>
+      <p class="hint">G = giornate giocate.</p>
     </section>
 
     <div id="matchdays" class="stack"></div>
 
-    <section class="card">
-      <h2>Come si fanno i punti</h2>
-      <p class="spaced-sm">Dopo ogni giornata prendiamo la rosa di ognuno dopo i suoi cambi e calcoliamo la formazione migliore che poteva schierare con i voti ufficiali. Chi fa più fantapunti vince la giornata. Claude e il manager della rosa giocano con le stesse regole di tutti.</p>
-    </section>
+    <details class="card rules">
+      <summary>Come si fanno i punti</summary>
+      <ul>
+        <li>Per ognuno contiamo la formazione migliore della rosa dopo i cambi, con i voti ufficiali.</li>
+        <li>Più fantapunti, posizione più alta.</li>
+        <li>L'ultimo prende 1 punto, ogni posizione più su +1.</li>
+        <li>A pari punti, prima chi ha vinto più giornate.</li>
+      </ul>
+    </details>
 
   </main>
 
   <footer class="footer">
-    <p>Fatto con <strong>fanta-listone</strong>, una skill per Claude.</p>
-    <p>Progetto indipendente, non affiliato a Fantacalcio, Leghe Fantacalcio o Lega Serie A.</p>
+    <p>fanta-listone · non affiliato a Fantacalcio, Leghe Fantacalcio o Lega Serie A</p>
   </footer>
 </body>
 </html>

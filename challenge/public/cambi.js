@@ -16,7 +16,7 @@
     return el("li", {}, el("span", { class: `role ${incoming ? incoming.role : ""}` }, incoming ? incoming.role : "?"),
       el("span", {}, el("s", {}, m.out), " → ", el("strong", {}, m.in),
         incoming ? el("span", { class: "meta" }, ` ${incoming.club}`) : null, badges || null,
-        m.why ? el("span", { class: "why" }, m.why) : null));
+        m.why ? el("details", { class: "why" }, el("summary", {}, "Perché"), el("p", {}, m.why)) : null));
   }
 
   function side(title, cls, plan, players, compare) {
@@ -26,10 +26,10 @@
       return box;
     }
     const transfers = plan.transfers || [];
-    if (!transfers.length) box.append(el("p", {}, "Nessun cambio: tiene tutti."));
+    if (!transfers.length) box.append(el("p", { class: "hint" }, "Nessun cambio."));
     else {
       box.append(el("ul", { class: "transfers" }, transfers.map((m) =>
-        transferLine(m, players, compare && compare.has(Rules.transferKey(m)) ? el("span", { class: "same" }, "🤝 come te") : null))));
+        transferLine(m, players, compare && compare.has(Rules.transferKey(m)) ? el("span", { class: "same" }, "come te") : null))));
     }
     return box;
   }
@@ -41,13 +41,12 @@
     const shared = mine ? mine.filter((m) => claudeKeys.has(Rules.transferKey(m))).length : 0;
     const box = $("versus");
     box.replaceChildren(
-      el("h2", {}, mine ? "🧑 Tu contro Claude 🤖" : "🤖 I cambi di Claude"),
-      mine ? el("p", { class: "hint" }, shared ? `Hai ${shared} ${shared === 1 ? "cambio uguale" : "cambi uguali"} a Claude. Il resto lo decide il campo.`
-        : "Nessun cambio in comune con Claude: sarà una bella sfida.") : null,
+      el("h2", {}, mine ? "Tu e Claude" : "I cambi di Claude"),
+      mine ? el("p", { class: "hint" }, `${shared} ${shared === 1 ? "cambio" : "cambi"} in comune con Claude`) : null,
       el("div", { class: "versus" },
-        mine ? side("🧑 Tu", "you", { transfers: mine }, players) : null,
-        side("🤖 Claude", "claude", s.reveal.claude, players, mineKeys),
-        side("👔 Il manager della rosa", "manager", s.reveal.manager, players, mineKeys)));
+        mine ? side("Tu", "you", { transfers: mine }, players) : null,
+        side("Claude", "claude", s.reveal.claude, players, mineKeys),
+        side("Manager della rosa", "manager", s.reveal.manager, players, mineKeys)));
     box.hidden = false;
   }
 
@@ -57,15 +56,15 @@
     const claudeKeys = new Set((s.reveal.claude.transfers || []).map(Rules.transferKey));
     const top = pop.transfers[0].votes;
     $("popular").replaceChildren(
-      el("h2", {}, "🔥 I cambi più votati"),
+      el("h2", {}, "I più votati"),
       el("ol", { class: "bars" }, pop.transfers.map((m) => {
         const bar = el("span", { class: "bar-fill" });
         bar.style.width = `${Math.max(6, Math.round((100 * m.votes) / top))}%`;
         return el("li", {},
           el("span", { class: "bar-label" }, el("s", {}, m.out), " → ", el("strong", {}, m.in),
-            claudeKeys.has(Rules.transferKey(m)) ? el("span", { class: "same" }, "🤖 anche Claude") : null),
+            claudeKeys.has(Rules.transferKey(m)) ? el("span", { class: "same" }, "anche Claude") : null),
           el("span", { class: "bar-track" }, bar),
-          el("span", { class: "bar-count" }, `${m.votes} su ${pop.votes}`));
+          el("span", { class: "bar-count" }, `${m.votes}/${pop.votes}`));
       })));
     $("popular").hidden = false;
   }
@@ -74,16 +73,16 @@
     const others = s.reveal.others || [];
     const claudeKeys = new Set((s.reveal.claude.transfers || []).map(Rules.transferKey));
     const box = $("others");
-    box.replaceChildren(el("h2", {}, `🗳️ Le scelte degli altri (${others.length})`));
+    box.replaceChildren(el("h2", {}, `Gli altri · ${others.length}`));
     if (!others.length) {
-      box.append(el("p", { class: "empty" }, "Per ora hai votato solo tu. Sfida un amico e torna a vedere!"));
+      box.append(el("p", { class: "empty" }, "Ancora nessuno. Invita un amico."));
     } else {
       box.append(el("ul", { class: "ballots" }, others.map((o) => el("li", { class: "ballot" },
-        el("p", { class: "ballot-head" }, el("strong", {}, o.nick), el("span", { class: "meta" }, ago(o.at))),
+        el("p", { class: "ballot-head" }, el("span", {}, o.nick), el("span", { class: "meta" }, ago(o.at))),
         o.transfers.length
           ? el("ul", { class: "transfers" }, o.transfers.map((m) => transferLine(m, players,
-            claudeKeys.has(Rules.transferKey(m)) ? el("span", { class: "same" }, "🤖 come Claude") : null)))
-          : el("p", { class: "hint" }, "Nessun cambio: tiene tutti.")))));
+            claudeKeys.has(Rules.transferKey(m)) ? el("span", { class: "same" }, "come Claude") : null)))
+          : el("p", { class: "hint" }, "Nessun cambio.")))));
     }
     box.hidden = false;
   }
@@ -91,10 +90,9 @@
   async function start() {
     const [data, s] = await Promise.all([loadChallenge(), loadState()]);
     $("loading").hidden = true;
-    $("subtitle").textContent = `I cambi di tutti per la ${data.matchday}ª giornata`;
     if (!s || !s.reveal) {
       $("locked").hidden = false;
-      if (s && typeof s.votes === "number") $("locked-votes").textContent = `🗳️ Hanno già votato in ${s.votes}.`;
+      if (s && typeof s.votes === "number") $("locked-votes").textContent = `${s.votes} ${s.votes === 1 ? "voto" : "voti"} finora`;
       return;
     }
     const players = playerIndex(data);
