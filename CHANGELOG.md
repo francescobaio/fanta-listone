@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Can you beat Claude?** (`challenge/`): a page, in Italian, where anyone makes up to three transfers on a
+  real squad and votes; Claude's transfers stay hidden until then. After the matchday every entry is scored
+  by the best lineup its squad could field. Runs on Vercel with an Upstash Redis database.
 - Every player to buy or to start needs a verification card (club, status, starting chance, two dated
   sources from this matchday); `check.py` refuses proposals without one.
 - First version of the skill: method for transfers and lineups, source dating rules, example rulebook checked

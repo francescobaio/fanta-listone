@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Can you beat Claude? · fanta-listone</title>
+  <meta name="description" content="Una rosa vera di una lega a listone, tre cambi, e quelli di Claude nascosti finché non voti. Chi fa più punti?">
+  <meta property="og:title" content="Can you beat Claude?">
+  <meta property="og:description" content="Fai i tuoi tre cambi su una rosa vera di fantacalcio e scopri se batti Claude.">
+  <meta property="og:image" content="icon.png">
+  <meta name="theme-color" content="#1248d6">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="rules.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <img src="icon.png" alt="" class="hero-icon" width="72" height="72">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow"></p>
+        <h1>Can you beat Claude?</h1>
+        <p class="lead" data-i18n="lead"></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="status" class="card status" aria-live="polite"></section>
+
+    <section class="card">
+      <h2 data-i18n="how_title"></h2>
+      <ol class="how">
+        <li data-i18n="how_1"></li>
+        <li data-i18n="how_2"></li>
+        <li data-i18n="how_3"></li>
+      </ol>
+    </section>
+
+    <section class="card" id="squad-card">
+      <div class="card-head">
+        <h2 data-i18n="squad_title"></h2>
+        <span class="pill" id="credits-pill"></span>
+      </div>
+      <p class="hint" data-i18n="squad_hint"></p>
+      <div id="squad"></div>
+    </section>
+
+    <section class="card" id="moves-card">
+      <h2 data-i18n="moves_title"></h2>
+      <ol id="moves" class="moves"></ol>
+      <p id="moves-empty" class="hint" data-i18n="moves_empty"></p>
+    </section>
+
+    <section class="card" id="vote-card">
+      <h2 data-i18n="vote_title"></h2>
+      <form id="vote-form">
+        <label for="nick" data-i18n="nick_label"></label>
+        <input id="nick" name="nick" autocomplete="nickname" maxlength="20" required>
+        <button type="submit" id="vote-button" data-i18n="vote_button"></button>
+        <p id="form-msg" class="form-msg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card" id="reveal" hidden></section>
+    <section class="card" id="results" hidden></section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer_made"></p>
+    <p id="footer-source"></p>
+    <p data-i18n="footer_disclaimer"></p>
+  </footer>
+
+  <div class="bar" id="bar">
+    <span id="bar-credits"></span>
+    <span id="bar-moves"></span>
+    <a href="#vote-card" class="bar-button" data-i18n="bar_vote"></a>
+  </div>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-head">
+        <h3 id="sheet-title"></h3>
+        <button type="button" class="icon-button" data-close aria-label="Chiudi">×</button>
+      </div>
+      <input id="sheet-search" type="search" autocomplete="off">
+      <p id="sheet-hint" class="hint"></p>
+      <ul id="sheet-list" class="pick-list"></ul>
+    </div>
+  </div>
+</body>
+</html>

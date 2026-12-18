@@ -1,0 +1,2047 @@
+{
+ "matchday": 17,
+ "max_transfers": 3,
+ "voting_opens": null,
+ "voting_closes": "2027-01-02T12:30:00+01:00",
+ "claude_picks_sha256": "1ddc9a72b1b83abb71807467f1a965ee86b3ff4bb25116e016d332477de167ac",
+ "claude_picks_published_at": "2026-12-18T14:59:58+00:00",
+ "source": "fantacalcio.it, quotazioni e probabili formazioni del 18/12/2026",
+ "squad": {
+  "credits": 7,
+  "players": [
+   {
+    "name": "Milinkovic-Savic V.",
+    "role": "P",
+    "club": "NAP",
+    "price": 13
+   },
+   {
+    "name": "Contini",
+    "role": "P",
+    "club": "NAP",
+    "price": 1
+   },
+   {
+    "name": "Provedel",
+    "role": "P",
+    "club": "INT",
+    "price": 6
+   },
+   {
+    "name": "Kouadio",
+    "role": "D",
+    "club": "MON",
+    "price": 9
+   },
+   {
+    "name": "Cabal",
+    "role": "D",
+    "club": "JUV",
+    "price": 6,
+    "status": "injured"
+   },
+   {
+    "name": "Marin R.",
+    "role": "D",
+    "club": "NAP",
+    "price": 5
+   },
+   {
+    "name": "Patric*",
+    "role": "D",
+    "club": "LAZ",
+    "price": 1,
+    "status": "left_serie_a"
+   },
+   {
+    "name": "Zappacosta",
+    "role": "D",
+    "club": "ATA",
+    "price": 5
+   },
+   {
+    "name": "Dimarco",
+    "role": "D",
+    "club": "INT",
+    "price": 19
+   },
+   {
+    "name": "Spence",
+    "role": "D",
+    "club": "INT",
+    "price": 6
+   },
+   {
+    "name": "Bremer",
+    "role": "D",
+    "club": "JUV",
+    "price": 19
+   },
+   {
+    "name": "Miller L.",
+    "role": "C",
+    "club": "UDI",
+    "price": 2
+   },
+   {
+    "name": "Deiola",
+    "role": "C",
+    "club": "CAG",
+    "price": 4
+   },
+   {
+    "name": "Maleh",
+    "role": "C",
+    "club": "LEC",
+    "price": 8
+   },
+   {
+    "name": "Pulisic",
+    "role": "C",
+    "club": "MIL",
+    "price": 31
+   },
+   {
+    "name": "McTominay",
+    "role": "C",
+    "club": "NAP",
+    "price": 20
+   },
+   {
+    "name": "Paz N.",
+    "role": "C",
+    "club": "COM",
+    "price": 29
+   },
+   {
+    "name": "Ederson D.S.",
+    "role": "C",
+    "club": "ATA",
+    "price": 9
+   },
+   {
+    "name": "Mastantuono",
+    "role": "C",
+    "club": "FIO",
+    "price": 17
+   },
+   {
+    "name": "Lucca",
+    "role": "A",
+    "club": "NAP",
+    "price": 3
+   },
+   {
+    "name": "N'Dri",
+    "role": "A",
+    "club": "LEC",
+    "price": 10
+   },
+   {
+    "name": "Neres",
+    "role": "A",
+    "club": "NAP",
+    "price": 3,
+    "status": "injured"
+   },
+   {
+    "name": "Martinez L.",
+    "role": "A",
+    "club": "INT",
+    "price": 35
+   },
+   {
+    "name": "Douvikas",
+    "role": "A",
+    "club": "COM",
+    "price": 29
+   },
+   {
+    "name": "Krstovic",
+    "role": "A",
+    "club": "ATA",
+    "price": 30
+   }
+  ]
+ },
+ "pool": [
+  {
+   "name": "Mandas",
+   "role": "P",
+   "club": "LAZ",
+   "price": 19
+  },
+  {
+   "name": "Skorupski",
+   "role": "P",
+   "club": "BOL",
+   "price": 16
+  },
+  {
+   "name": "Butez",
+   "role": "P",
+   "club": "COM",
+   "price": 15
+  },
+  {
+   "name": "Svilar",
+   "role": "P",
+   "club": "ROM",
+   "price": 15
+  },
+  {
+   "name": "Maignan",
+   "role": "P",
+   "club": "MIL",
+   "price": 14
+  },
+  {
+   "name": "Caprile",
+   "role": "P",
+   "club": "CAG",
+   "price": 12
+  },
+  {
+   "name": "Stankovic F.",
+   "role": "P",
+   "club": "VEN",
+   "price": 12
+  },
+  {
+   "name": "Vicario",
+   "role": "P",
+   "club": "JUV",
+   "price": 12
+  },
+  {
+   "name": "Daffara",
+   "role": "P",
+   "club": "PAR",
+   "price": 11
+  },
+  {
+   "name": "Palmisani",
+   "role": "P",
+   "club": "FRO",
+   "price": 10
+  },
+  {
+   "name": "Bijlow",
+   "role": "P",
+   "club": "GEN",
+   "price": 8
+  },
+  {
+   "name": "Falcone",
+   "role": "P",
+   "club": "LEC",
+   "price": 8
+  },
+  {
+   "name": "Perri",
+   "role": "P",
+   "club": "TOR",
+   "price": 8
+  },
+  {
+   "name": "De Gea",
+   "role": "P",
+   "club": "FIO",
+   "price": 5
+  },
+  {
+   "name": "Muric",
+   "role": "P",
+   "club": "SAS",
+   "price": 5
+  },
+  {
+   "name": "Okoye",
+   "role": "P",
+   "club": "UDI",
+   "price": 5
+  },
+  {
+   "name": "Sportiello",
+   "role": "P",
+   "club": "ATA",
+   "price": 3
+  },
+  {
+   "name": "Thiam",
+   "role": "P",
+   "club": "MON",
+   "price": 3
+  },
+  {
+   "name": "Ramon",
+   "role": "D",
+   "club": "COM",
+   "price": 22
+  },
+  {
+   "name": "Miranda J.",
+   "role": "D",
+   "club": "BOL",
+   "price": 18
+  },
+  {
+   "name": "Hainaut",
+   "role": "D",
+   "club": "VEN",
+   "price": 17
+  },
+  {
+   "name": "Balerdi",
+   "role": "D",
+   "club": "ROM",
+   "price": 16
+  },
+  {
+   "name": "Gila",
+   "role": "D",
+   "club": "MIL",
+   "price": 16
+  },
+  {
+   "name": "Hermoso",
+   "role": "D",
+   "club": "ROM",
+   "price": 16
+  },
+  {
+   "name": "Kaiki",
+   "role": "D",
+   "club": "COM",
+   "price": 16
+  },
+  {
+   "name": "Mangas",
+   "role": "D",
+   "club": "MON",
+   "price": 16
+  },
+  {
+   "name": "Tavares N.",
+   "role": "D",
+   "club": "LAZ",
+   "price": 16
+  },
+  {
+   "name": "Jimenez A.",
+   "role": "D",
+   "club": "FIO",
+   "price": 14
+  },
+  {
+   "name": "Kamara H.",
+   "role": "D",
+   "club": "UDI",
+   "price": 14
+  },
+  {
+   "name": "Oyono A.",
+   "role": "D",
+   "club": "FRO",
+   "price": 14
+  },
+  {
+   "name": "Floriani Mussolini",
+   "role": "D",
+   "club": "LAZ",
+   "price": 13
+  },
+  {
+   "name": "Lulli",
+   "role": "D",
+   "club": "ROM",
+   "price": 13
+  },
+  {
+   "name": "Provstgaard",
+   "role": "D",
+   "club": "LAZ",
+   "price": 13
+  },
+  {
+   "name": "Bisseck",
+   "role": "D",
+   "club": "INT",
+   "price": 12
+  },
+  {
+   "name": "Casale",
+   "role": "D",
+   "club": "BOL",
+   "price": 12
+  },
+  {
+   "name": "Couto",
+   "role": "D",
+   "club": "COM",
+   "price": 12
+  },
+  {
+   "name": "Ndicka",
+   "role": "D",
+   "club": "ROM",
+   "price": 12
+  },
+  {
+   "name": "Abankwah",
+   "role": "D",
+   "club": "UDI",
+   "price": 11
+  },
+  {
+   "name": "Bracaglia",
+   "role": "D",
+   "club": "FRO",
+   "price": 11
+  },
+  {
+   "name": "Ghilardi",
+   "role": "D",
+   "club": "ROM",
+   "price": 11
+  },
+  {
+   "name": "Rrahmani",
+   "role": "D",
+   "club": "NAP",
+   "price": 11
+  },
+  {
+   "name": "Tiago Gabriel",
+   "role": "D",
+   "club": "LEC",
+   "price": 11
+  },
+  {
+   "name": "Tomori",
+   "role": "D",
+   "club": "MIL",
+   "price": 11
+  },
+  {
+   "name": "Bastoni",
+   "role": "D",
+   "club": "INT",
+   "price": 10
+  },
+  {
+   "name": "Doig",
+   "role": "D",
+   "club": "SAS",
+   "price": 10
+  },
+  {
+   "name": "Goglichidze",
+   "role": "D",
+   "club": "MON",
+   "price": 10
+  },
+  {
+   "name": "Pavlovic",
+   "role": "D",
+   "club": "MIL",
+   "price": 10
+  },
+  {
+   "name": "Theate",
+   "role": "D",
+   "club": "BOL",
+   "price": 10
+  },
+  {
+   "name": "Akanji",
+   "role": "D",
+   "club": "INT",
+   "price": 9
+  },
+  {
+   "name": "Di Lorenzo",
+   "role": "D",
+   "club": "NAP",
+   "price": 9
+  },
+  {
+   "name": "Gatti",
+   "role": "D",
+   "club": "JUV",
+   "price": 9
+  },
+  {
+   "name": "Kalulu",
+   "role": "D",
+   "club": "JUV",
+   "price": 9
+  },
+  {
+   "name": "Zortea",
+   "role": "D",
+   "club": "BOL",
+   "price": 9
+  },
+  {
+   "name": "Alaba",
+   "role": "D",
+   "club": "UDI",
+   "price": 8
+  },
+  {
+   "name": "Coco",
+   "role": "D",
+   "club": "TOR",
+   "price": 8
+  },
+  {
+   "name": "De Winter",
+   "role": "D",
+   "club": "MIL",
+   "price": 8
+  },
+  {
+   "name": "Doekhi",
+   "role": "D",
+   "club": "LAZ",
+   "price": 8
+  },
+  {
+   "name": "Gallo",
+   "role": "D",
+   "club": "LEC",
+   "price": 8
+  },
+  {
+   "name": "Valeri",
+   "role": "D",
+   "club": "PAR",
+   "price": 8
+  },
+  {
+   "name": "Valle",
+   "role": "D",
+   "club": "COM",
+   "price": 8
+  },
+  {
+   "name": "Bellanova",
+   "role": "D",
+   "club": "ATA",
+   "price": 7
+  },
+  {
+   "name": "Chalobah T.",
+   "role": "D",
+   "club": "COM",
+   "price": 7
+  },
+  {
+   "name": "Ehizibue",
+   "role": "D",
+   "club": "GEN",
+   "price": 7
+  },
+  {
+   "name": "Favasuli",
+   "role": "D",
+   "club": "NAP",
+   "price": 7
+  },
+  {
+   "name": "Ismajli",
+   "role": "D",
+   "club": "TOR",
+   "price": 7
+  },
+  {
+   "name": "Terzic",
+   "role": "D",
+   "club": "FRO",
+   "price": 7
+  },
+  {
+   "name": "Calvani",
+   "role": "D",
+   "club": "FRO",
+   "price": 6
+  },
+  {
+   "name": "Cambiaso",
+   "role": "D",
+   "club": "JUV",
+   "price": 6
+  },
+  {
+   "name": "Carboni A.",
+   "role": "D",
+   "club": "MON",
+   "price": 6
+  },
+  {
+   "name": "Celik",
+   "role": "D",
+   "club": "JUV",
+   "price": 6
+  },
+  {
+   "name": "Darmian",
+   "role": "D",
+   "club": "BOL",
+   "price": 6
+  },
+  {
+   "name": "Delprato",
+   "role": "D",
+   "club": "PAR",
+   "price": 6
+  },
+  {
+   "name": "Joao Mario",
+   "role": "D",
+   "club": "FIO",
+   "price": 6
+  },
+  {
+   "name": "Leite",
+   "role": "D",
+   "club": "LAZ",
+   "price": 6
+  },
+  {
+   "name": "Mazzocchi",
+   "role": "D",
+   "club": "VEN",
+   "price": 6
+  },
+  {
+   "name": "Scalvini",
+   "role": "D",
+   "club": "ATA",
+   "price": 6
+  },
+  {
+   "name": "Siebert",
+   "role": "D",
+   "club": "LEC",
+   "price": 6
+  },
+  {
+   "name": "Solet",
+   "role": "D",
+   "club": "UDI",
+   "price": 6
+  },
+  {
+   "name": "Spinazzola",
+   "role": "D",
+   "club": "NAP",
+   "price": 6
+  },
+  {
+   "name": "Ziolkowski",
+   "role": "D",
+   "club": "MON",
+   "price": 6
+  },
+  {
+   "name": "Zè Pedro",
+   "role": "D",
+   "club": "CAG",
+   "price": 6
+  },
+  {
+   "name": "Fortini",
+   "role": "D",
+   "club": "TOR",
+   "price": 5
+  },
+  {
+   "name": "Idzes",
+   "role": "D",
+   "club": "SAS",
+   "price": 5
+  },
+  {
+   "name": "Juan Jesus",
+   "role": "D",
+   "club": "VEN",
+   "price": 5
+  },
+  {
+   "name": "Kolasinac",
+   "role": "D",
+   "club": "ATA",
+   "price": 5
+  },
+  {
+   "name": "Lucumì",
+   "role": "D",
+   "club": "JUV",
+   "price": 5
+  },
+  {
+   "name": "Marcandalli",
+   "role": "D",
+   "club": "GEN",
+   "price": 5
+  },
+  {
+   "name": "Obert",
+   "role": "D",
+   "club": "CAG",
+   "price": 5
+  },
+  {
+   "name": "Olivera",
+   "role": "D",
+   "club": "NAP",
+   "price": 5
+  },
+  {
+   "name": "Palma",
+   "role": "D",
+   "club": "UDI",
+   "price": 5
+  },
+  {
+   "name": "Rodriguez Ju.",
+   "role": "D",
+   "club": "CAG",
+   "price": 5
+  },
+  {
+   "name": "Troilo",
+   "role": "D",
+   "club": "PAR",
+   "price": 5
+  },
+  {
+   "name": "Vasquez",
+   "role": "D",
+   "club": "GEN",
+   "price": 5
+  },
+  {
+   "name": "Veiga D.",
+   "role": "D",
+   "club": "LEC",
+   "price": 5
+  },
+  {
+   "name": "Vojvoda",
+   "role": "D",
+   "club": "UDI",
+   "price": 5
+  },
+  {
+   "name": "Bartesaghi",
+   "role": "D",
+   "club": "MIL",
+   "price": 4
+  },
+  {
+   "name": "Caleta-Car",
+   "role": "D",
+   "club": "SAS",
+   "price": 4
+  },
+  {
+   "name": "Cittadini",
+   "role": "D",
+   "club": "FRO",
+   "price": 4
+  },
+  {
+   "name": "Diawara S.",
+   "role": "D",
+   "club": "MIL",
+   "price": 4
+  },
+  {
+   "name": "Dodò",
+   "role": "D",
+   "club": "FIO",
+   "price": 4
+  },
+  {
+   "name": "Dragusin",
+   "role": "D",
+   "club": "FIO",
+   "price": 4
+  },
+  {
+   "name": "Halhal",
+   "role": "D",
+   "club": "VEN",
+   "price": 4
+  },
+  {
+   "name": "Haps",
+   "role": "D",
+   "club": "VEN",
+   "price": 4
+  },
+  {
+   "name": "Heggem",
+   "role": "D",
+   "club": "BOL",
+   "price": 4
+  },
+  {
+   "name": "Helland",
+   "role": "D",
+   "club": "BOL",
+   "price": 4
+  },
+  {
+   "name": "Obrador",
+   "role": "D",
+   "club": "SAS",
+   "price": 4
+  },
+  {
+   "name": "Patterson",
+   "role": "D",
+   "club": "TOR",
+   "price": 4
+  },
+  {
+   "name": "Sugawara",
+   "role": "D",
+   "club": "CAG",
+   "price": 4
+  },
+  {
+   "name": "Viery",
+   "role": "D",
+   "club": "FIO",
+   "price": 4
+  },
+  {
+   "name": "Alhassane",
+   "role": "D",
+   "club": "BOL",
+   "price": 3
+  },
+  {
+   "name": "Badiashile",
+   "role": "D",
+   "club": "NAP",
+   "price": 3
+  },
+  {
+   "name": "Britschgi",
+   "role": "D",
+   "club": "PAR",
+   "price": 3
+  },
+  {
+   "name": "Correia T.",
+   "role": "D",
+   "club": "VEN",
+   "price": 3
+  },
+  {
+   "name": "Dembelè A.",
+   "role": "D",
+   "club": "LEC",
+   "price": 3
+  },
+  {
+   "name": "Gaspar K.",
+   "role": "D",
+   "club": "LEC",
+   "price": 3
+  },
+  {
+   "name": "Kristensen T.",
+   "role": "D",
+   "club": "ATA",
+   "price": 3
+  },
+  {
+   "name": "Mitaj",
+   "role": "D",
+   "club": "GEN",
+   "price": 3
+  },
+  {
+   "name": "Ndiaye",
+   "role": "D",
+   "club": "PAR",
+   "price": 3
+  },
+  {
+   "name": "Pavard",
+   "role": "D",
+   "club": "INT",
+   "price": 3
+  },
+  {
+   "name": "Rensch",
+   "role": "D",
+   "club": "ROM",
+   "price": 3
+  },
+  {
+   "name": "Arizala",
+   "role": "D",
+   "club": "UDI",
+   "price": 2
+  },
+  {
+   "name": "Bella-Kotchap",
+   "role": "D",
+   "club": "VEN",
+   "price": 2
+  },
+  {
+   "name": "Grandu",
+   "role": "D",
+   "club": "CAG",
+   "price": 2
+  },
+  {
+   "name": "Ranieri L.",
+   "role": "D",
+   "club": "FIO",
+   "price": 2
+  },
+  {
+   "name": "Van Der Brempt",
+   "role": "D",
+   "club": "SAS",
+   "price": 2
+  },
+  {
+   "name": "Walukiewicz",
+   "role": "D",
+   "club": "SAS",
+   "price": 2
+  },
+  {
+   "name": "Pellegrini Lu.",
+   "role": "D",
+   "club": "LAZ",
+   "price": 1
+  },
+  {
+   "name": "Puczka",
+   "role": "D",
+   "club": "GEN",
+   "price": 1
+  },
+  {
+   "name": "Mora",
+   "role": "C",
+   "club": "ROM",
+   "price": 26
+  },
+  {
+   "name": "Zaccagni",
+   "role": "C",
+   "club": "LAZ",
+   "price": 26
+  },
+  {
+   "name": "De Bruyne",
+   "role": "C",
+   "club": "NAP",
+   "price": 24
+  },
+  {
+   "name": "Calò",
+   "role": "C",
+   "club": "FRO",
+   "price": 23
+  },
+  {
+   "name": "Isaksen",
+   "role": "C",
+   "club": "LAZ",
+   "price": 23
+  },
+  {
+   "name": "Moreira",
+   "role": "C",
+   "club": "MIL",
+   "price": 23
+  },
+  {
+   "name": "Schmid",
+   "role": "C",
+   "club": "FRO",
+   "price": 22
+  },
+  {
+   "name": "Frattesi",
+   "role": "C",
+   "club": "LAZ",
+   "price": 21
+  },
+  {
+   "name": "Barella",
+   "role": "C",
+   "club": "INT",
+   "price": 19
+  },
+  {
+   "name": "Baturina",
+   "role": "C",
+   "club": "COM",
+   "price": 19
+  },
+  {
+   "name": "Taylor K.",
+   "role": "C",
+   "club": "LAZ",
+   "price": 19
+  },
+  {
+   "name": "Bernardeschi",
+   "role": "C",
+   "club": "BOL",
+   "price": 18
+  },
+  {
+   "name": "Ekkelenkamp",
+   "role": "C",
+   "club": "UDI",
+   "price": 18
+  },
+  {
+   "name": "Messias",
+   "role": "C",
+   "club": "GEN",
+   "price": 18
+  },
+  {
+   "name": "Zalewski",
+   "role": "C",
+   "club": "ATA",
+   "price": 18
+  },
+  {
+   "name": "Cristante",
+   "role": "C",
+   "club": "ROM",
+   "price": 17
+  },
+  {
+   "name": "Da Cunha",
+   "role": "C",
+   "club": "COM",
+   "price": 17
+  },
+  {
+   "name": "Politano",
+   "role": "C",
+   "club": "NAP",
+   "price": 17
+  },
+  {
+   "name": "Coulibaly L.",
+   "role": "C",
+   "club": "LEC",
+   "price": 16
+  },
+  {
+   "name": "Konè M.",
+   "role": "C",
+   "club": "ROM",
+   "price": 16
+  },
+  {
+   "name": "Koopmeiners",
+   "role": "C",
+   "club": "JUV",
+   "price": 16
+  },
+  {
+   "name": "Sucic P.",
+   "role": "C",
+   "club": "INT",
+   "price": 16
+  },
+  {
+   "name": "Zaniolo",
+   "role": "C",
+   "club": "UDI",
+   "price": 16
+  },
+  {
+   "name": "Cissè A.",
+   "role": "C",
+   "club": "MIL",
+   "price": 15
+  },
+  {
+   "name": "Adopo",
+   "role": "C",
+   "club": "CAG",
+   "price": 14
+  },
+  {
+   "name": "Alajbegovic",
+   "role": "C",
+   "club": "JUV",
+   "price": 14
+  },
+  {
+   "name": "Cambiaghi",
+   "role": "C",
+   "club": "BOL",
+   "price": 14
+  },
+  {
+   "name": "Elmas",
+   "role": "C",
+   "club": "ATA",
+   "price": 14
+  },
+  {
+   "name": "Mandragora",
+   "role": "C",
+   "club": "TOR",
+   "price": 14
+  },
+  {
+   "name": "Masini",
+   "role": "C",
+   "club": "FRO",
+   "price": 14
+  },
+  {
+   "name": "Conceicao",
+   "role": "C",
+   "club": "JUV",
+   "price": 13
+  },
+  {
+   "name": "Kessiè",
+   "role": "C",
+   "club": "ATA",
+   "price": 13
+  },
+  {
+   "name": "Matic",
+   "role": "C",
+   "club": "SAS",
+   "price": 13
+  },
+  {
+   "name": "McKennie",
+   "role": "C",
+   "club": "JUV",
+   "price": 13
+  },
+  {
+   "name": "Modric",
+   "role": "C",
+   "club": "MIL",
+   "price": 13
+  },
+  {
+   "name": "Pisilli",
+   "role": "C",
+   "club": "ROM",
+   "price": 13
+  },
+  {
+   "name": "Belahyane",
+   "role": "C",
+   "club": "LAZ",
+   "price": 12
+  },
+  {
+   "name": "Gilmour",
+   "role": "C",
+   "club": "NAP",
+   "price": 12
+  },
+  {
+   "name": "Hutchinson",
+   "role": "C",
+   "club": "MIL",
+   "price": 12
+  },
+  {
+   "name": "Lobotka",
+   "role": "C",
+   "club": "NAP",
+   "price": 12
+  },
+  {
+   "name": "Mbangula",
+   "role": "C",
+   "club": "BOL",
+   "price": 12
+  },
+  {
+   "name": "Romano",
+   "role": "C",
+   "club": "CAG",
+   "price": 12
+  },
+  {
+   "name": "Bakola",
+   "role": "C",
+   "club": "SAS",
+   "price": 11
+  },
+  {
+   "name": "Cancellieri",
+   "role": "C",
+   "club": "LAZ",
+   "price": 11
+  },
+  {
+   "name": "Caqueret",
+   "role": "C",
+   "club": "COM",
+   "price": 11
+  },
+  {
+   "name": "Dele-Bashiru",
+   "role": "C",
+   "club": "LAZ",
+   "price": 11
+  },
+  {
+   "name": "Ellertsson",
+   "role": "C",
+   "club": "GEN",
+   "price": 11
+  },
+  {
+   "name": "Jashari",
+   "role": "C",
+   "club": "MIL",
+   "price": 11
+  },
+  {
+   "name": "Liberali",
+   "role": "C",
+   "club": "COM",
+   "price": 11
+  },
+  {
+   "name": "El Shaarawy",
+   "role": "C",
+   "club": "GEN",
+   "price": 10
+  },
+  {
+   "name": "Goncalves P.",
+   "role": "C",
+   "club": "FIO",
+   "price": 10
+  },
+  {
+   "name": "Gonzalez N.",
+   "role": "C",
+   "club": "JUV",
+   "price": 10
+  },
+  {
+   "name": "Samardzic",
+   "role": "C",
+   "club": "ATA",
+   "price": 10
+  },
+  {
+   "name": "Zerbin",
+   "role": "C",
+   "club": "FRO",
+   "price": 10
+  },
+  {
+   "name": "Basic",
+   "role": "C",
+   "club": "VEN",
+   "price": 9
+  },
+  {
+   "name": "Braganca",
+   "role": "C",
+   "club": "TOR",
+   "price": 9
+  },
+  {
+   "name": "Cacciamani",
+   "role": "C",
+   "club": "TOR",
+   "price": 9
+  },
+  {
+   "name": "Fitz-Jim",
+   "role": "C",
+   "club": "TOR",
+   "price": 9
+  },
+  {
+   "name": "Gaetano",
+   "role": "C",
+   "club": "ATA",
+   "price": 9
+  },
+  {
+   "name": "Gudmundsson A.",
+   "role": "C",
+   "club": "LAZ",
+   "price": 9
+  },
+  {
+   "name": "Perrone",
+   "role": "C",
+   "club": "COM",
+   "price": 9
+  },
+  {
+   "name": "Pessina",
+   "role": "C",
+   "club": "MON",
+   "price": 9
+  },
+  {
+   "name": "Traorè Hj.",
+   "role": "C",
+   "club": "GEN",
+   "price": 9
+  },
+  {
+   "name": "Vlasic",
+   "role": "C",
+   "club": "TOR",
+   "price": 9
+  },
+  {
+   "name": "Atta",
+   "role": "C",
+   "club": "FIO",
+   "price": 8
+  },
+  {
+   "name": "Cichella",
+   "role": "C",
+   "club": "FRO",
+   "price": 8
+  },
+  {
+   "name": "Douglas Luiz",
+   "role": "C",
+   "club": "JUV",
+   "price": 8
+  },
+  {
+   "name": "Frendrup",
+   "role": "C",
+   "club": "GEN",
+   "price": 8
+  },
+  {
+   "name": "Gineitis",
+   "role": "C",
+   "club": "TOR",
+   "price": 8
+  },
+  {
+   "name": "Karlstrom",
+   "role": "C",
+   "club": "UDI",
+   "price": 8
+  },
+  {
+   "name": "Lovric",
+   "role": "C",
+   "club": "UDI",
+   "price": 8
+  },
+  {
+   "name": "Milla",
+   "role": "C",
+   "club": "COM",
+   "price": 8
+  },
+  {
+   "name": "Musah",
+   "role": "C",
+   "club": "MIL",
+   "price": 8
+  },
+  {
+   "name": "Perez K.",
+   "role": "C",
+   "club": "VEN",
+   "price": 8
+  },
+  {
+   "name": "Thorstvedt",
+   "role": "C",
+   "club": "SAS",
+   "price": 8
+  },
+  {
+   "name": "Zambo Anguissa",
+   "role": "C",
+   "club": "NAP",
+   "price": 8
+  },
+  {
+   "name": "Akinsanmiro",
+   "role": "C",
+   "club": "MON",
+   "price": 7
+  },
+  {
+   "name": "Almqvist",
+   "role": "C",
+   "club": "PAR",
+   "price": 7
+  },
+  {
+   "name": "Casadei",
+   "role": "C",
+   "club": "TOR",
+   "price": 7
+  },
+  {
+   "name": "Jones C.",
+   "role": "C",
+   "club": "INT",
+   "price": 7
+  },
+  {
+   "name": "Keita M.",
+   "role": "C",
+   "club": "PAR",
+   "price": 7
+  },
+  {
+   "name": "Piotrowski",
+   "role": "C",
+   "club": "UDI",
+   "price": 7
+  },
+  {
+   "name": "Rowe",
+   "role": "C",
+   "club": "ATA",
+   "price": 7
+  },
+  {
+   "name": "Volpato",
+   "role": "C",
+   "club": "SAS",
+   "price": 7
+  },
+  {
+   "name": "Winks",
+   "role": "C",
+   "club": "CAG",
+   "price": 7
+  },
+  {
+   "name": "Busio",
+   "role": "C",
+   "club": "VEN",
+   "price": 6
+  },
+  {
+   "name": "De Roon",
+   "role": "C",
+   "club": "ROM",
+   "price": 6
+  },
+  {
+   "name": "Luis Henrique",
+   "role": "C",
+   "club": "INT",
+   "price": 6
+  },
+  {
+   "name": "Mkhitaryan",
+   "role": "C",
+   "club": "INT",
+   "price": 6
+  },
+  {
+   "name": "Monteiro J.",
+   "role": "C",
+   "club": "LEC",
+   "price": 6
+  },
+  {
+   "name": "Odgaard",
+   "role": "C",
+   "club": "BOL",
+   "price": 6
+  },
+  {
+   "name": "Oulai",
+   "role": "C",
+   "club": "FIO",
+   "price": 6
+  },
+  {
+   "name": "Pasalic",
+   "role": "C",
+   "club": "ATA",
+   "price": 6
+  },
+  {
+   "name": "Tourè I.",
+   "role": "C",
+   "club": "MON",
+   "price": 6
+  },
+  {
+   "name": "Brescianini",
+   "role": "C",
+   "club": "FIO",
+   "price": 5
+  },
+  {
+   "name": "Dominguez B.",
+   "role": "C",
+   "club": "SAS",
+   "price": 5
+  },
+  {
+   "name": "Fadera",
+   "role": "C",
+   "club": "CAG",
+   "price": 5
+  },
+  {
+   "name": "Fazzini",
+   "role": "C",
+   "club": "CAG",
+   "price": 5
+  },
+  {
+   "name": "Foe Ondoa",
+   "role": "C",
+   "club": "MON",
+   "price": 5
+  },
+  {
+   "name": "Ndour",
+   "role": "C",
+   "club": "FIO",
+   "price": 5
+  },
+  {
+   "name": "Rovella",
+   "role": "C",
+   "club": "LAZ",
+   "price": 5
+  },
+  {
+   "name": "Sohm",
+   "role": "C",
+   "club": "VEN",
+   "price": 5
+  },
+  {
+   "name": "Colombo L.",
+   "role": "C",
+   "club": "MON",
+   "price": 4
+  },
+  {
+   "name": "Hasa",
+   "role": "C",
+   "club": "FRO",
+   "price": 4
+  },
+  {
+   "name": "Ngom",
+   "role": "C",
+   "club": "LEC",
+   "price": 4
+  },
+  {
+   "name": "Ordonez C.",
+   "role": "C",
+   "club": "PAR",
+   "price": 4
+  },
+  {
+   "name": "Ricci S.",
+   "role": "C",
+   "club": "COM",
+   "price": 4
+  },
+  {
+   "name": "Sarr P.",
+   "role": "C",
+   "club": "JUV",
+   "price": 4
+  },
+  {
+   "name": "Sow",
+   "role": "C",
+   "club": "GEN",
+   "price": 4
+  },
+  {
+   "name": "Sulemana I.",
+   "role": "C",
+   "club": "SAS",
+   "price": 4
+  },
+  {
+   "name": "Unai Gomez",
+   "role": "C",
+   "club": "UDI",
+   "price": 4
+  },
+  {
+   "name": "Bernabè",
+   "role": "C",
+   "club": "PAR",
+   "price": 3
+  },
+  {
+   "name": "Cremaschi",
+   "role": "C",
+   "club": "PAR",
+   "price": 3
+  },
+  {
+   "name": "Dagasso",
+   "role": "C",
+   "club": "VEN",
+   "price": 3
+  },
+  {
+   "name": "Meichtry",
+   "role": "C",
+   "club": "GEN",
+   "price": 3
+  },
+  {
+   "name": "Moro N.",
+   "role": "C",
+   "club": "BOL",
+   "price": 3
+  },
+  {
+   "name": "Nicolussi Caviglia",
+   "role": "C",
+   "club": "PAR",
+   "price": 3
+  },
+  {
+   "name": "Oristanio",
+   "role": "C",
+   "club": "TOR",
+   "price": 3
+  },
+  {
+   "name": "Wiafe",
+   "role": "C",
+   "club": "GEN",
+   "price": 3
+  },
+  {
+   "name": "Amondarain",
+   "role": "C",
+   "club": "BOL",
+   "price": 2
+  },
+  {
+   "name": "Chakvetadze",
+   "role": "C",
+   "club": "UDI",
+   "price": 2
+  },
+  {
+   "name": "El Azzouzi O.",
+   "role": "C",
+   "club": "BOL",
+   "price": 2
+  },
+  {
+   "name": "Massolin",
+   "role": "C",
+   "club": "CAG",
+   "price": 2
+  },
+  {
+   "name": "Stankovic A.",
+   "role": "C",
+   "club": "INT",
+   "price": 2
+  },
+  {
+   "name": "Venturino",
+   "role": "C",
+   "club": "GEN",
+   "price": 2
+  },
+  {
+   "name": "Zarraga",
+   "role": "C",
+   "club": "UDI",
+   "price": 2
+  },
+  {
+   "name": "Kaba",
+   "role": "C",
+   "club": "LEC",
+   "price": 1
+  },
+  {
+   "name": "Malen",
+   "role": "A",
+   "club": "ROM",
+   "price": 41
+  },
+  {
+   "name": "Thuram",
+   "role": "A",
+   "club": "INT",
+   "price": 38
+  },
+  {
+   "name": "Esposito F.P.",
+   "role": "A",
+   "club": "INT",
+   "price": 28
+  },
+  {
+   "name": "Soulè",
+   "role": "A",
+   "club": "ROM",
+   "price": 26
+  },
+  {
+   "name": "Varela G.",
+   "role": "A",
+   "club": "MON",
+   "price": 25
+  },
+  {
+   "name": "Woltemade",
+   "role": "A",
+   "club": "JUV",
+   "price": 24
+  },
+  {
+   "name": "Noslin",
+   "role": "A",
+   "club": "LAZ",
+   "price": 23
+  },
+  {
+   "name": "Adams C.",
+   "role": "A",
+   "club": "TOR",
+   "price": 22
+  },
+  {
+   "name": "Ghedjemis",
+   "role": "A",
+   "club": "FRO",
+   "price": 22
+  },
+  {
+   "name": "Osmajic",
+   "role": "A",
+   "club": "GEN",
+   "price": 20
+  },
+  {
+   "name": "Esposito Se.",
+   "role": "A",
+   "club": "SAS",
+   "price": 19
+  },
+  {
+   "name": "Hojlund",
+   "role": "A",
+   "club": "NAP",
+   "price": 19
+  },
+  {
+   "name": "Maldini",
+   "role": "A",
+   "club": "CAG",
+   "price": 19
+  },
+  {
+   "name": "Simeone",
+   "role": "A",
+   "club": "TOR",
+   "price": 19
+  },
+  {
+   "name": "Pellegrino M.",
+   "role": "A",
+   "club": "FIO",
+   "price": 18
+  },
+  {
+   "name": "Raimondo",
+   "role": "A",
+   "club": "FRO",
+   "price": 18
+  },
+  {
+   "name": "Robinson J.",
+   "role": "A",
+   "club": "MON",
+   "price": 18
+  },
+  {
+   "name": "De Ketelaere",
+   "role": "A",
+   "club": "ATA",
+   "price": 17
+  },
+  {
+   "name": "Dybala",
+   "role": "A",
+   "club": "ROM",
+   "price": 17
+  },
+  {
+   "name": "Kvernadze",
+   "role": "A",
+   "club": "FRO",
+   "price": 17
+  },
+  {
+   "name": "Ramos G.",
+   "role": "A",
+   "club": "MIL",
+   "price": 16
+  },
+  {
+   "name": "Castro S.",
+   "role": "A",
+   "club": "ROM",
+   "price": 15
+  },
+  {
+   "name": "Lang",
+   "role": "A",
+   "club": "NAP",
+   "price": 15
+  },
+  {
+   "name": "Pinamonti",
+   "role": "A",
+   "club": "LAZ",
+   "price": 15
+  },
+  {
+   "name": "Bonny",
+   "role": "A",
+   "club": "INT",
+   "price": 14
+  },
+  {
+   "name": "Kolo Muani",
+   "role": "A",
+   "club": "JUV",
+   "price": 14
+  },
+  {
+   "name": "Laurientè",
+   "role": "A",
+   "club": "SAS",
+   "price": 14
+  },
+  {
+   "name": "Lontani",
+   "role": "A",
+   "club": "PAR",
+   "price": 14
+  },
+  {
+   "name": "Mota",
+   "role": "A",
+   "club": "MON",
+   "price": 14
+  },
+  {
+   "name": "Romero D.",
+   "role": "A",
+   "club": "PAR",
+   "price": 14
+  },
+  {
+   "name": "Berardi",
+   "role": "A",
+   "club": "SAS",
+   "price": 13
+  },
+  {
+   "name": "Diao",
+   "role": "A",
+   "club": "COM",
+   "price": 13
+  },
+  {
+   "name": "Scamacca",
+   "role": "A",
+   "club": "ATA",
+   "price": 13
+  },
+  {
+   "name": "Bobcek",
+   "role": "A",
+   "club": "FRO",
+   "price": 12
+  },
+  {
+   "name": "Adams A.",
+   "role": "A",
+   "club": "VEN",
+   "price": 11
+  },
+  {
+   "name": "Boga",
+   "role": "A",
+   "club": "JUV",
+   "price": 11
+  },
+  {
+   "name": "Nzola",
+   "role": "A",
+   "club": "CAG",
+   "price": 11
+  },
+  {
+   "name": "Bowie",
+   "role": "A",
+   "club": "SAS",
+   "price": 10
+  },
+  {
+   "name": "Elphege",
+   "role": "A",
+   "club": "PAR",
+   "price": 9
+  },
+  {
+   "name": "Zeballos",
+   "role": "A",
+   "club": "MON",
+   "price": 9
+  },
+  {
+   "name": "Beto",
+   "role": "A",
+   "club": "FIO",
+   "price": 8
+  },
+  {
+   "name": "Fatah",
+   "role": "A",
+   "club": "LEC",
+   "price": 8
+  },
+  {
+   "name": "Piccoli",
+   "role": "A",
+   "club": "BOL",
+   "price": 8
+  },
+  {
+   "name": "Adorante",
+   "role": "A",
+   "club": "VEN",
+   "price": 7
+  },
+  {
+   "name": "Yeboah J.",
+   "role": "A",
+   "club": "VEN",
+   "price": 7
+  },
+  {
+   "name": "Santos A.",
+   "role": "A",
+   "club": "NAP",
+   "price": 6
+  },
+  {
+   "name": "Tourè E.",
+   "role": "A",
+   "club": "PAR",
+   "price": 6
+  },
+  {
+   "name": "Geubbels",
+   "role": "A",
+   "club": "LEC",
+   "price": 5
+  },
+  {
+   "name": "Vitinha O.",
+   "role": "A",
+   "club": "GEN",
+   "price": 5
+  },
+  {
+   "name": "Frigan",
+   "role": "A",
+   "club": "PAR",
+   "price": 4
+  },
+  {
+   "name": "Gnonto",
+   "role": "A",
+   "club": "FIO",
+   "price": 4
+  },
+  {
+   "name": "Kevin Carlos",
+   "role": "A",
+   "club": "CAG",
+   "price": 4
+  },
+  {
+   "name": "Stulic",
+   "role": "A",
+   "club": "LEC",
+   "price": 4
+  },
+  {
+   "name": "Zapata D.",
+   "role": "A",
+   "club": "TOR",
+   "price": 4
+  },
+  {
+   "name": "Bayo V.",
+   "role": "A",
+   "club": "UDI",
+   "price": 3
+  },
+  {
+   "name": "Cutrone",
+   "role": "A",
+   "club": "MON",
+   "price": 3
+  },
+  {
+   "name": "Camarda",
+   "role": "A",
+   "club": "MIL",
+   "price": 2
+  },
+  {
+   "name": "Trepy",
+   "role": "A",
+   "club": "CAG",
+   "price": 2
+  }
+ ]
+}
