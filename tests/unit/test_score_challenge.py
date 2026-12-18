@@ -41,7 +41,7 @@ def test_claude_and_the_voters_are_ranked_together_by_points():
     result = score_challenge.score_matchday(rules(), challenge(), picks, votes, ratings())
 
     assert [(r["rank"], r["who"], r["points"], r["award"]) for r in result["ranking"]] == [
-        (1, "Claude", 39, 25), (2, "Bold", 34, 18), (3, "Manager", 32, 15), (4, "Keeper", 31, 12)]
+        (1, "Claude", 39, 4), (2, "Bold", 34, 3), (3, "Manager", 32, 2), (4, "Keeper", 31, 1)]
     assert (result["claude_rank"], result["voters_ahead_of_claude"], result["no_transfers"]) == (1, 0, 31)
     assert result["voters_median"] == 32.5
     assert result["voters_behind_claude"] == 2
@@ -67,8 +67,8 @@ def test_every_voter_is_published_under_a_hash_of_the_voter_id_never_the_id():
     assert len({r["id"] for r in result["ranking"]}) == 8
 
 
-def test_awards_follow_the_formula_one_table_and_stop_after_tenth():
-    assert [score_challenge.award(r) for r in (1, 2, 3, 10, 11, 50)] == [25, 18, 15, 1, 0, 0]
+def test_the_last_gets_one_point_and_each_place_higher_one_more():
+    assert [score_challenge.award(r, 30) for r in (1, 2, 29, 30)] == [30, 29, 2, 1]
 
 
 def test_tied_entries_share_the_higher_award():
@@ -77,7 +77,7 @@ def test_tied_entries_share_the_higher_award():
 
     result = score_challenge.score_matchday(rules(), challenge(), picks, votes, ratings())
 
-    assert [(r["who"], r["rank"], r["award"]) for r in result["ranking"]] == [("A", 1, 25), ("Claude", 1, 25), ("B", 3, 15)]
+    assert [(r["who"], r["rank"], r["award"]) for r in result["ranking"]] == [("A", 1, 3), ("Claude", 1, 3), ("B", 3, 1)]
 
 
 def test_before_any_matchday_the_leaderboard_lists_claude_and_the_manager_at_zero():

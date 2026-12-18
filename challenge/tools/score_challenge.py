@@ -3,9 +3,9 @@
 
 Each entry (Claude, the manager, every voter) is the squad after its transfers. Its score is the best
 lineup that squad could have fielded with the real ratings (score.py's best in hindsight), so nobody is
-judged on lineup luck. The matchday ranking then awards leaderboard points as in Formula 1
-(25, 18, 15, 12, 10, 8, 6, 4, 2, 1 to the first ten; ties share the higher award), and the season
-leaderboard adds them up. Voters appear under their nickname and a hash of their voter id, never the id.
+judged on lineup luck. The matchday ranking then shares leaderboard points by position: the last
+gets 1, each place higher 1 more, so the winner gets as many as there were entries (ties share the
+higher award). The season leaderboard adds them up. Voters appear under their nickname and a hash of their voter id, never the id.
 
 Usage:
   python challenge/tools/score_challenge.py --rules skill/fanta-listone/rules/example-listone.json \
@@ -25,7 +25,6 @@ sys.path.insert(0, str(ROOT.parent / "skill" / "fanta-listone" / "scripts"))
 
 import score as scoring  # noqa: E402
 
-POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
 CLAUDE, MANAGER = "claude", "manager"
 NAMES = {CLAUDE: "Claude", MANAGER: "Manager"}
 
@@ -35,8 +34,9 @@ def voter_hash(voter):
     return "v" + hashlib.sha256(voter.encode()).hexdigest()[:16]
 
 
-def award(rank):
-    return POINTS[rank - 1] if rank <= len(POINTS) else 0
+def award(rank, entries):
+    """Points for a place among entries: 1 for the last, 1 more for each place higher."""
+    return entries - rank + 1
 
 
 def squad_after(challenge, transfers):
@@ -79,8 +79,8 @@ def score_matchday(rules, challenge, picks, votes, ratings):
         "voters_behind_claude": sum(1 for e in voters if e["points"] < claude["points"]),
         "voters_median": statistics.median(voter_points) if voter_points else None,
         "no_transfers": points(rules, challenge, [], ratings),
-        "ranking": [{"rank": e["rank"], "id": e["id"], "who": e["who"], "points": e["points"], "award": award(e["rank"])}
-                    for e in ranked],
+        "ranking": [{"rank": e["rank"], "id": e["id"], "who": e["who"], "points": e["points"],
+                     "award": award(e["rank"], len(ranked))} for e in ranked],
     }
 
 
@@ -103,7 +103,7 @@ def standings(matchdays):
 
 
 def leaderboard(matchdays):
-    return {"points_table": POINTS, "matchdays": matchdays, "standings": standings(matchdays)}
+    return {"matchdays": matchdays, "standings": standings(matchdays)}
 
 
 def main():

@@ -32,9 +32,9 @@ voting. Once voting closes, everyone does.
 - `/` (Gioca): the squad by role, the transfer picker and the vote.
 - `/cambi`: after voting, you against Claude and the manager, the most voted transfers and every other
   ballot (nickname and transfers, never the voter id).
-- `/classifica`: the season leaderboard. Each scored matchday awards points as in Formula 1 (25, 18, 15, 12,
-  10, 8, 6, 4, 2, 1 to the first ten, ties share the higher award) and they add up; Claude and the manager
-  are always on it, from day one.
+- `/classifica`: the season leaderboard. Each scored matchday shares points by position: the last gets 1,
+  each place higher 1 more, so the winner gets as many as there were entries (ties share the higher
+  award). They add up over the season; Claude and the manager are always on it, from day one.
 
 ## Every matchday
 

@@ -22,7 +22,7 @@
       $("hero-sub").textContent = `La prima giornata della sfida è la ${data.matchday}ª: il voto chiude ${when(data.voting_closes)}. Chi riesce a stare davanti a Claude?`;
       $("hero-stats").replaceChildren(
         stat(s && typeof s.votes === "number" ? s.votes : "–", "sfidanti già in gara"),
-        stat("25", "punti a chi vince la giornata"),
+        stat("+1", "punto per ogni sfidante che batti"),
         stat("0", "giornate giocate"));
       return;
     }
