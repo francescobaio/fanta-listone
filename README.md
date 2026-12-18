@@ -109,23 +109,30 @@ flowchart LR
 
 ## Get started
 
-You need a Claude account (the free plan works) with code execution turned on. No server, no API key, no
-Python on your computer.
+**In Claude Code**, type:
+
+```
+/plugin install fanta-listone --marketplace francescobaio/fanta-listone
+```
+
+Answer `y`, pick a scope (user, to have it in every project), and it is active at once.
+
+**In the Claude app** (web, desktop or phone; the free plan works), it takes three steps. No server, no API key,
+no Python on your computer.
 
 <img src="docs/tutorial.gif" alt="Five steps: download the zip, turn on code execution, upload the skill, send your squad, get a checked answer" width="720">
 
 1. Download `fanta-listone.zip` from the [latest release](../../releases/latest). Don't unzip it.
-2. In Claude, open **Settings → Capabilities** and turn on **Code execution and file creation** (on some
-   plans it is called *Create and edit files*).
+2. Open **Settings → Capabilities** and turn on **Code execution and file creation** (on some plans it is
+   called *Create and edit files*).
 3. Open **Customize → Skills**, press **+**, choose **Create skill → Upload a skill** and pick the zip.
 
 <details>
-<summary>Claude Code, or building the zip yourself</summary>
+<summary>Building the zip yourself</summary>
 
 ```bash
 git clone https://github.com/francescobaio/fanta-listone
-ln -s "$PWD/fanta-listone/skill/fanta-listone" your-project/.claude/skills/fanta-listone
-./fanta-listone/build-zip.sh    # the same zip as the release, for claude.ai
+./fanta-listone/build-zip.sh    # the same zip as the release
 ```
 </details>
 

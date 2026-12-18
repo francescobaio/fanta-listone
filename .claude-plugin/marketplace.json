@@ -1,0 +1,13 @@
+{
+  "name": "fanta-listone",
+  "description": "Claude as the assistant coach of a listone fantacalcio league: transfers, lineup and captain from this week's verified news",
+  "owner": {
+    "name": "Francesco Baiocchi"
+  },
+  "plugins": [
+    {
+      "name": "fanta-listone",
+      "source": "./"
+    }
+  ]
+}

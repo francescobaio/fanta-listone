@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The README presents the Can you beat Claude? challenge, with a screenshot and the live link.
+- The repository is a Claude Code plugin marketplace: `/plugin install fanta-listone --marketplace francescobaio/fanta-listone`.
 - A 25-second tutorial GIF in Get started: from download to answer (`tools/make_tutorial.py`, English or Italian).
 
 - The README opens again with the Friday-afternoon deadline story.
