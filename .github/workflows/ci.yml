@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install pytest
+        run: pip install pytest
+      - name: Rulebooks and examples are valid JSON
+        run: for f in skill/fanta-listone/rules/*.json skill/fanta-listone/examples/*.json; do python -m json.tool "$f" > /dev/null || exit 1; done
+      - name: Tests
+        run: python -m pytest -q
+      - name: The skill has the frontmatter claude.ai needs
+        run: |
+          head -1 skill/fanta-listone/SKILL.md | grep -qx -- '---'
+          grep -q '^name: fanta-listone$' skill/fanta-listone/SKILL.md
+          grep -q '^description: ' skill/fanta-listone/SKILL.md
+
+  package:
+    name: Build the claude.ai zip
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./build-zip.sh
+      - name: The zip has the skill folder at its root
+        run: unzip -l fanta-listone.zip | grep -q ' fanta-listone/SKILL.md$'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fanta-listone
+          path: fanta-listone.zip
