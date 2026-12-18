@@ -2,7 +2,7 @@
 import pytest
 
 import check
-from tests.helpers.squads import lineup_343, player, rules, squad
+from tests.helpers.squads import AS_OF, card, lineup_343, player, rules, squad
 
 
 def run_squad(sq):
@@ -13,7 +13,7 @@ def run_squad(sq):
 
 def run_transfers(sq, transfers, used=None):
     report = check.Report()
-    plan = {"transfers": transfers}
+    plan = {"as_of": AS_OF, "transfers": transfers}
     if used is not None:
         plan["transfers_used"] = used
     new_squad = check.check_transfers(rules(), sq, plan, report)
@@ -26,8 +26,12 @@ def run_lineup(sq, lineup):
     return report
 
 
-def swap(out, name, role, price):
-    return {"out": out, "in": player(name, role, price)}
+def swap(out, name, role, price, verified="default"):
+    new = player(name, role, price)
+    new["verified"] = card() if verified == "default" else verified
+    if new["verified"] is None:
+        del new["verified"]
+    return {"out": out, "in": new}
 
 
 # Squad
@@ -191,3 +195,90 @@ def test_a_role_without_a_usable_bench_player_is_warned_about():
     assert report.errors == []
     assert "No usable A on the bench: if a A starter gets no rating, you play with 10." in report.warnings
     assert not any("No usable D" in w for w in report.warnings)
+
+
+# Verification: no player is recommended without fresh, sourced evidence
+
+def test_buying_a_player_without_a_verification_card_is_refused():
+    report, _ = run_transfers(squad(), [swap("A1", "Unchecked", "A", 10, verified=None)])
+
+    assert any(e.startswith("Transfer 1: Unchecked has no verification card") for e in report.errors)
+
+
+def test_one_source_is_not_enough():
+    report, _ = run_transfers(squad(), [swap("A1", "X", "A", 10, verified=card(dates=("2026-12-18",)))])
+
+    assert "Transfer 1: X has 1 source(s), at least 2 required." in report.errors
+
+
+@pytest.mark.parametrize("newest, valid", [("2026-12-15", True), ("2026-12-14", False)])
+def test_the_newest_source_may_be_at_most_three_days_old(newest, valid):
+    old_card = card(dates=(newest, "2026-12-10"))
+
+    report, _ = run_transfers(squad(), [swap("A1", "X", "A", 10, verified=old_card)])
+
+    assert (report.errors == []) is valid
+
+
+def test_last_season_pages_dated_in_the_future_are_caught():
+    report, _ = run_transfers(squad(), [swap("A1", "X", "A", 10, verified=card(dates=("2026-12-19", "2026-12-18")))])
+
+    assert "Transfer 1: X: a source is dated 2026-12-19, after as_of 2026-12-18." in report.errors
+
+
+def test_a_player_whose_sources_show_another_club_is_refused():
+    report, _ = run_transfers(squad(), [swap("A1", "Mover", "A", 10, verified=card(club="BOR"))])
+
+    assert any("the squad says ALP but the sources say BOR" in e for e in report.errors)
+
+
+@pytest.mark.parametrize("status", ["injured", "suspended", "left_serie_a"])
+def test_buying_an_unavailable_player_is_refused(status):
+    report, _ = run_transfers(squad(), [swap("A1", "X", "A", 10, verified=card(status=status))])
+
+    assert f"Transfer 1: X is {status} according to the sources." in report.errors
+
+
+@pytest.mark.parametrize("starting", ["bench", "out", None])
+def test_buying_a_player_who_will_not_start_is_refused(starting):
+    report, _ = run_transfers(squad(), [swap("A1", "X", "A", 10, verified=card(starting=starting))])
+
+    assert any(e.startswith("Transfer 1: X is not expected to start") for e in report.errors)
+
+
+def test_a_doubtful_starter_by_the_sources_is_a_warning_not_an_error():
+    lineup = lineup_343()
+    lineup["verified"]["A2"] = card(starting="doubtful")
+
+    report = run_lineup(squad(), lineup)
+
+    assert report.errors == []
+    assert "Starter: A2 may not start (starting: doubtful)." in report.warnings
+
+
+def test_every_starter_needs_a_card_not_only_new_signings():
+    lineup = lineup_343()
+    del lineup["verified"]["P1"]
+
+    report = run_lineup(squad(), lineup)
+
+    assert any(e.startswith("Starter: P1 has no verification card") for e in report.errors)
+
+
+def test_a_proposal_without_the_date_of_the_checks_is_refused():
+    lineup = lineup_343()
+    del lineup["as_of"]
+
+    report = run_lineup(squad(), lineup)
+
+    assert "Missing 'as_of' (YYYY-MM-DD): the date the news was checked." in report.errors
+
+
+def test_verification_can_be_switched_off_in_the_rulebook():
+    no_check = rules()
+    no_check["verification"]["required"] = False
+    report = check.Report()
+
+    check.check_transfers(no_check, squad(), {"transfers": [swap("A1", "X", "A", 10, verified=None)]}, report)
+
+    assert report.errors == []
