@@ -6,10 +6,21 @@
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1248d6)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-A Claude skill for **listone** fantacalcio leagues with transfers: there is no auction, every manager can own
-the same players, prices follow the official quotation, and each matchday allows a few transfers. Send Claude a
-screenshot of your squad. It reads this week's news, checks that every player it suggests will actually play,
-and gives you transfer plans, a lineup and a captain that fit your league's rules.
+It is Friday afternoon. The market closes at 18:15, the first match kicks off at 18:30, and you have three
+transfers. A player you own got injured on Wednesday, another one might be benched, and you are not sure who
+takes the penalties at the club you want to buy from. You open six tabs of probable lineups, two of which turn
+out to be from last season.
+
+Asking a chatbot does not fix it. It answers from memory: it suggests players who left Serie A a year ago,
+forgets your budget, and builds a lineup with four midfielders in a 3-5-2.
+
+**fanta-listone teaches Claude to do it properly.** Send it a screenshot of your squad. It reads this week's
+news and checks the date of every source, makes sure every player it suggests will actually play, and runs a
+script that checks each proposal against your league's rules before you see it. You get transfer plans, a
+lineup with bench order and captain, and a list of what it could not verify.
+
+Built for **listone** leagues: no auction, every manager can own the same players, prices follow the official
+quotation, and every matchday allows a few transfers. Many large leagues on Leghe Fantacalcio play this way.
 
 ## One message before the deadline
 

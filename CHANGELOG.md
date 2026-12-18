@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The README opens again with the Friday-afternoon deadline story.
+
 - Verification cards name the matchday of every source: fresh pages about last matchday no longer count.
   Plans made before a matchday's news is out can be marked `provisional` and are reported as such.
 - Every card says whether the player is one booking from a ban (diffidato); `check.py` warns about them.
