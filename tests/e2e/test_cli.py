@@ -1,4 +1,5 @@
 """The scripts as Claude runs them: command line, the example files shipped in the skill, exit codes."""
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -58,3 +59,18 @@ def test_score_compares_a_lineup_with_the_best_in_hindsight(tmp_path):
     assert result.returncode == 0, result.stderr
     assert result.stdout.startswith("claude (3-4-3): 17 points = 0 goals")
     assert "best in hindsight" in result.stdout
+
+
+def test_a_provisional_plan_is_reported_as_provisional(tmp_path):
+    plan = json.loads((SKILL / "examples" / "transfers.json").read_text())
+    plan["provisional"] = True
+    for transfer in plan["transfers"]:
+        for source in transfer["in"]["verified"]["sources"]:
+            source["matchday"] -= 1
+    path = tmp_path / "transfers.json"
+    path.write_text(json.dumps(plan))
+
+    result = run(SKILL / "scripts" / "check.py", "transfers", "--rules", RULES, "--squad", SQUAD, "--transfers", path)
+
+    assert result.returncode == 0, result.stdout
+    assert result.stdout.strip().splitlines()[-1].startswith("VALID (PROVISIONAL")

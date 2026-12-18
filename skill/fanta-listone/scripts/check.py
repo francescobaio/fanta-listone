@@ -12,8 +12,10 @@ Usage:
 File formats: see examples/. Exits with code 1 when it finds errors.
 
 When the rulebook requires verification, every incoming player and every starter needs a
-verification card: current club, status, starting chance and at least N dated sources, the newest
-no older than the limit. Without one the proposal is rejected: no player is recommended on memory.
+verification card: current club, status, starting chance, whether he is one booking from a ban, and
+at least N dated sources about the matchday of the proposal, the newest no older than the limit.
+Without one the proposal is rejected: no player is recommended on memory. A proposal made before
+that matchday's news is out can be marked "provisional": older news then gives warnings, not errors.
 Roles use the Italian fantacalcio codes: P goalkeeper, D defender, C midfielder, A forward.
 """
 import argparse
@@ -42,6 +44,7 @@ def load(path):
 class Report:
     def __init__(self):
         self.errors, self.warnings, self.info = [], [], []
+        self.provisional = False
 
     def print(self):
         for line in self.info:
@@ -50,7 +53,12 @@ class Report:
             print(f"WARNING: {line}")
         for line in self.errors:
             print(f"ERROR: {line}")
-        print("VALID" if not self.errors else f"NOT VALID ({len(self.errors)} errors)")
+        if self.errors:
+            print(f"NOT VALID ({len(self.errors)} errors)")
+        elif self.provisional:
+            print("VALID (PROVISIONAL: check the cards again when this matchday's probable lineups are out)")
+        else:
+            print("VALID")
         return 0 if not self.errors else 1
 
 
@@ -81,24 +89,31 @@ def parse_day(value):
     return date.fromisoformat(str(value)[:10])
 
 
-def read_as_of(rules, proposal, report):
-    """The day the proposal is made, against which source ages are measured."""
+def read_context(rules, proposal, report):
+    """The day the news was checked and the matchday the proposal is for; None if verification is off."""
     if not rules.get("verification", {}).get("required"):
         return None
+    ctx = {"as_of": None, "matchday": None, "provisional": proposal.get("provisional") is True}
+    report.provisional = ctx["provisional"]
     if not proposal.get("as_of"):
         report.errors.append("Missing 'as_of' (YYYY-MM-DD): the date the news was checked.")
-        return None
-    try:
-        return parse_day(proposal["as_of"])
-    except ValueError:
-        report.errors.append(f"'as_of' is not a date: {proposal['as_of']!r} (use YYYY-MM-DD).")
-        return None
+    else:
+        try:
+            ctx["as_of"] = parse_day(proposal["as_of"])
+        except ValueError:
+            report.errors.append(f"'as_of' is not a date: {proposal['as_of']!r} (use YYYY-MM-DD).")
+    matchday = proposal.get("matchday")
+    if isinstance(matchday, int) and not isinstance(matchday, bool):
+        ctx["matchday"] = matchday
+    else:
+        report.errors.append("Missing 'matchday': the Serie A matchday this proposal is for (a number).")
+    return ctx
 
 
-def check_card(rules, name, club, card, as_of, report, context):
-    """Errors unless a player has fresh, sourced evidence that he is available and will play."""
+def check_card(rules, name, club, card, ctx, report, context):
+    """Errors unless a player has fresh, sourced evidence, about this matchday, that he is available and will play."""
     v = rules.get("verification", {})
-    if not v.get("required"):
+    if not v.get("required") or ctx is None:
         return
     if not card:
         report.errors.append(f"{context}: {name} has no verification card (club, status, starting, dated sources). "
@@ -114,6 +129,26 @@ def check_card(rules, name, club, card, as_of, report, context):
             days.append(parse_day(src.get("date", "")))
         except ValueError:
             report.errors.append(f"{context}: {name}: source '{src.get('site', '?')}' has no valid date (YYYY-MM-DD).")
+    as_of, matchday = ctx["as_of"], ctx["matchday"]
+    if matchday is not None:
+        on_time, other = 0, []
+        for src in sources:
+            src_day = src.get("matchday")
+            if not isinstance(src_day, int) or isinstance(src_day, bool):
+                report.errors.append(f"{context}: {name}: source '{src.get('site', '?')}' does not say which "
+                                     "matchday it is about (add \"matchday\").")
+            elif src_day == matchday:
+                on_time += 1
+            else:
+                other.append(f"{src.get('site', '?')} (matchday {src_day})")
+        if on_time < v["min_sources"]:
+            msg = (f"{context}: {name}: {on_time} source(s) about matchday {matchday}, at least "
+                   f"{v['min_sources']} required" + (f"; about other matchdays: {', '.join(other)}" if other else ""))
+            if ctx["provisional"]:
+                report.warnings.append(msg + ".")
+            else:
+                report.errors.append(msg + ". If this matchday's news is not out yet, mark the proposal "
+                                     "\"provisional\": true and check again later.")
     if as_of and days:
         newest = max(days)
         if newest > as_of:
@@ -133,6 +168,14 @@ def check_card(rules, name, club, card, as_of, report, context):
     elif status != "available":
         report.errors.append(f"{context}: {name}: status '{status}' is not one of available, doubtful, injured, "
                              "suspended, left_serie_a.")
+    ban = card.get("one_booking_from_ban")
+    if not isinstance(ban, bool):
+        report.errors.append(f"{context}: {name}: say whether he is one booking from a ban (diffidato): "
+                             "\"one_booking_from_ban\": true or false, from this matchday's list.")
+    elif ban:
+        after = f"matchday {matchday + 1}" if matchday is not None else "the next matchday"
+        report.warnings.append(f"{context}: {name} is one booking from a ban (diffidato): a yellow card "
+                               f"rules him out of {after}.")
     starting = card.get("starting")
     if starting == "doubtful":
         report.warnings.append(f"{context}: {name} may not start (starting: doubtful).")
@@ -175,7 +218,7 @@ def check_transfers(rules, squad, plan, report):
     if len(transfers) + used > limit:
         report.errors.append(f"{len(transfers)} transfers proposed + {used} already made: the limit is {limit} per window.")
 
-    as_of = read_as_of(rules, plan, report)
+    ctx = read_context(rules, plan, report)
     credits = squad.get("credits", 0)
     report.info.append(f"Starting credits: {credits:g}")
     sold = set()
@@ -191,7 +234,7 @@ def check_transfers(rules, squad, plan, report):
         if rules["market"].get("same_role", True) and out["role"] != new.get("role"):
             report.errors.append(f"Transfer {i}: {out['name']} is {out['role']} but {new['name']} is {new.get('role')}; "
                                  "a transfer must stay in the same role.")
-        check_card(rules, new["name"], new.get("club"), new.get("verified"), as_of, report, f"Transfer {i}")
+        check_card(rules, new["name"], new.get("club"), new.get("verified"), ctx, report, f"Transfer {i}")
         if "price" not in new:
             report.errors.append(f"Transfer {i}: the current price of {new['name']} is missing.")
             continue
@@ -255,10 +298,10 @@ def check_lineup(rules, squad, lineup, report):
         if lineup.get("captain") and lineup.get("vice_captain") and key(lineup["captain"]) == key(lineup["vice_captain"]):
             report.errors.append("Captain and vice captain are the same player.")
 
-    as_of = read_as_of(rules, lineup, report)
+    ctx = read_context(rules, lineup, report)
     cards = {key(n): c for n, c in lineup.get("verified", {}).items()}
     for p in starters:
-        check_card(rules, p["name"], p.get("club"), cards.get(key(p["name"])), as_of, report, "Starter")
+        check_card(rules, p["name"], p.get("club"), cards.get(key(p["name"])), ctx, report, "Starter")
 
     for p in starters:
         status = p.get("status", "ok")
