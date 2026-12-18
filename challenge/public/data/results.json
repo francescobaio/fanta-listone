@@ -1,0 +1,21 @@
+{
+ "matchdays": [],
+ "standings": [
+  {
+   "id": "claude",
+   "who": "Claude",
+   "points": 0,
+   "played": 0,
+   "wins": 0,
+   "rank": 1
+  },
+  {
+   "id": "manager",
+   "who": "Manager",
+   "points": 0,
+   "played": 0,
+   "wins": 0,
+   "rank": 1
+  }
+ ]
+}

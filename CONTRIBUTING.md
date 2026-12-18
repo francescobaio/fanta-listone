@@ -32,7 +32,9 @@ tools/make_icon.py        draws docs/icon.png
 - **Everything in the repository is in English.** The skill answers users in their own language.
 - **Never use real players in examples or tests.** Real names go stale (transfers, injuries) and teach Claude
   wrong facts. Use the fictional players in `examples/` and `tests/helpers/`.
-- **Never commit a real squad.** Squads are secret in listone leagues; keep journals outside the repository.
+- **Never commit a real squad**, except the one published on purpose for the challenge in `challenge/` (players,
+  prices and credits only: no team or league name). Squads are secret in listone leagues; keep journals and
+  exported votes outside the repository.
 - **Scripts use only the Python standard library**, so they run in claude.ai's sandbox without installs.
 - **Code checks, Claude decides.** Scripts validate and score; they do not choose players.
 - A bug fix comes with a test that failed before the fix.

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Can you beat Claude? · fanta-listone</title>
+  <meta name="description" content="Claude ha già scelto i suoi 3 cambi su una rosa vera di fantacalcio. Fai i tuoi e scopri chi fa più punti.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://can-you-beat-claude.vercel.app/">
+  <meta property="og:title" content="Can you beat Claude?">
+  <meta property="og:description" content="Claude ha già fatto i suoi 3 cambi al fanta. Fai i tuoi e sfidalo.">
+  <meta property="og:image" content="https://can-you-beat-claude.vercel.app/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fa">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="rules.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <img src="icon.png" alt="" class="top-icon" width="32" height="32">
+    <h1 class="notranslate" translate="no">Can you beat Claude?</h1>
+  </header>
+
+  <main>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="/" aria-current="page">Gioca</a><a href="/cambi">Cambi</a><a href="/classifica">Classifica</a>
+    </nav>
+
+    <section class="intro" id="lock">
+      <p class="intro-title" id="lock-title"></p>
+      <p class="intro-sub" id="lock-sub"></p>
+      <p class="chips"><span class="chip" id="countdown"></span><span class="chip" id="votes-chip"></span></p>
+      <a class="cta" id="lock-link" href="/cambi" hidden>Vedi i cambi di tutti</a>
+    </section>
+
+    <section class="card" id="squad-card">
+      <div class="card-head">
+        <h2>La rosa</h2>
+        <span class="hint-inline">Tocca per vendere</span>
+      </div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div id="squad" role="tabpanel"></div>
+    </section>
+
+    <section class="card" id="moves-card">
+      <h2>I tuoi cambi</h2>
+      <ol id="moves" class="moves"></ol>
+      <p id="moves-empty" class="empty">Nessun cambio.</p>
+    </section>
+
+    <section class="card" id="vote-card">
+      <form id="vote-form">
+        <label for="nick">Nickname</label>
+        <input id="nick" name="nick" autocomplete="nickname" maxlength="20" placeholder="Come ti chiami in classifica" required>
+        <button type="submit" id="vote-button" class="cta">Invia i cambi</button>
+        <p id="form-msg" class="form-msg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card party" id="party" hidden>
+      <p class="party-emoji" aria-hidden="true">🎉</p>
+      <h2>Voto inviato</h2>
+      <a class="cta" href="/cambi">Vedi i cambi di tutti</a>
+      <button type="button" class="cta secondary" id="share">Invita un amico</button>
+    </section>
+
+    <details class="card rules">
+      <summary>Regole</summary>
+      <ul>
+        <li>Vendi e compri nello stesso ruolo, alla quotazione di oggi.</li>
+        <li>Massimo 3 cambi. I crediti non vanno sotto zero.</li>
+        <li>Il voto chiude con il mercato.</li>
+        <li>Vince chi fa più fantapunti con la formazione migliore della sua rosa.</li>
+        <li>Classifica: 1 punto all'ultimo, +1 per ogni posizione più su.</li>
+      </ul>
+      <p class="commit" id="commit"></p>
+    </details>
+  </main>
+
+  <footer class="footer">
+    <p id="footer-source"></p>
+    <p>fanta-listone · non affiliato a Fantacalcio, Leghe Fantacalcio o Lega Serie A</p>
+  </footer>
+
+  <nav class="bar" id="bar" aria-label="Riepilogo">
+    <div class="bar-credits"><small>Crediti</small><strong id="bar-credits">0</strong></div>
+    <div class="bar-moves"><small>Cambi</small><span id="bar-dots" class="dots"></span></div>
+    <a href="#vote-card" class="cta bar-cta" id="bar-cta">Vota</a>
+  </nav>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-top">
+        <div class="sheet-head">
+          <div>
+            <p class="sheet-kicker" id="sheet-kicker"></p>
+            <h3 id="sheet-title"></h3>
+          </div>
+          <button type="button" class="icon-button" data-close aria-label="Chiudi">✕</button>
+        </div>
+        <input id="sheet-search" type="search" autocomplete="off" enterkeyhint="search">
+      </div>
+      <ul id="sheet-list" class="pick-list"></ul>
+    </div>
+  </div>
+</body>
+</html>

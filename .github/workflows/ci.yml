@@ -35,6 +35,25 @@ jobs:
           grep -q '^name: fanta-listone$' skill/fanta-listone/SKILL.md
           grep -q '^description: ' skill/fanta-listone/SKILL.md
 
+  challenge:
+    name: Challenge page
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: challenge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: The matchday data is valid JSON
+        run: for f in public/data/*.json picks/*.json vercel.json package.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+      - name: Page scripts parse
+        run: for f in public/*.js; do node --check "$f" || exit 1; done
+      - name: Tests
+        run: npm test
+
   package:
     name: Build the claude.ai zip
     runs-on: ubuntu-latest
