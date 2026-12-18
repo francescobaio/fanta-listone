@@ -10,6 +10,10 @@ Usage:
   python check.py lineup    --rules RULES.json --squad squad.json --lineup lineup.json
 
 File formats: see examples/. Exits with code 1 when it finds errors.
+
+When the rulebook requires verification, every incoming player and every starter needs a
+verification card: current club, status, starting chance and at least N dated sources, the newest
+no older than the limit. Without one the proposal is rejected: no player is recommended on memory.
 Roles use the Italian fantacalcio codes: P goalkeeper, D defender, C midfielder, A forward.
 """
 import argparse
@@ -18,6 +22,7 @@ import difflib
 import json
 import sys
 import unicodedata
+from datetime import date
 
 ROLES = ("P", "D", "C", "A")
 UNAVAILABLE = {"injured", "suspended", "left_serie_a"}
@@ -72,6 +77,70 @@ def describe(p):
     return f"{p['name']} ({p['role']}, {p.get('club', '?')})"
 
 
+def parse_day(value):
+    return date.fromisoformat(str(value)[:10])
+
+
+def read_as_of(rules, proposal, report):
+    """The day the proposal is made, against which source ages are measured."""
+    if not rules.get("verification", {}).get("required"):
+        return None
+    if not proposal.get("as_of"):
+        report.errors.append("Missing 'as_of' (YYYY-MM-DD): the date the news was checked.")
+        return None
+    try:
+        return parse_day(proposal["as_of"])
+    except ValueError:
+        report.errors.append(f"'as_of' is not a date: {proposal['as_of']!r} (use YYYY-MM-DD).")
+        return None
+
+
+def check_card(rules, name, club, card, as_of, report, context):
+    """Errors unless a player has fresh, sourced evidence that he is available and will play."""
+    v = rules.get("verification", {})
+    if not v.get("required"):
+        return
+    if not card:
+        report.errors.append(f"{context}: {name} has no verification card (club, status, starting, dated sources). "
+                             "Check the news before recommending him.")
+        return
+
+    sources = card.get("sources", [])
+    if len(sources) < v["min_sources"]:
+        report.errors.append(f"{context}: {name} has {len(sources)} source(s), at least {v['min_sources']} required.")
+    days = []
+    for src in sources:
+        try:
+            days.append(parse_day(src.get("date", "")))
+        except ValueError:
+            report.errors.append(f"{context}: {name}: source '{src.get('site', '?')}' has no valid date (YYYY-MM-DD).")
+    if as_of and days:
+        newest = max(days)
+        if newest > as_of:
+            report.errors.append(f"{context}: {name}: a source is dated {newest}, after as_of {as_of}.")
+        elif (as_of - newest).days > v["max_source_age_days"]:
+            report.errors.append(f"{context}: {name}: the newest source is {(as_of - newest).days} days old "
+                                 f"(max {v['max_source_age_days']}). Look for this matchday's news.")
+
+    if card.get("club") and club and card["club"] != club:
+        report.errors.append(f"{context}: {name}: the squad says {club} but the sources say {card['club']}. "
+                             "Has he moved?")
+    status = card.get("status")
+    if status in UNAVAILABLE:
+        report.errors.append(f"{context}: {name} is {status} according to the sources.")
+    elif status == "doubtful":
+        report.warnings.append(f"{context}: {name} is doubtful" + (f" ({card['news']})" if card.get("news") else "") + ".")
+    elif status != "available":
+        report.errors.append(f"{context}: {name}: status '{status}' is not one of available, doubtful, injured, "
+                             "suspended, left_serie_a.")
+    starting = card.get("starting")
+    if starting == "doubtful":
+        report.warnings.append(f"{context}: {name} may not start (starting: doubtful).")
+    elif starting not in v["allowed_starting"]:
+        report.errors.append(f"{context}: {name} is not expected to start (starting: {starting}); "
+                             f"allowed: {', '.join(v['allowed_starting'])}.")
+
+
 def check_squad(rules, squad, report):
     composition = rules["squad"]["composition"]
     players = squad["players"]
@@ -106,6 +175,7 @@ def check_transfers(rules, squad, plan, report):
     if len(transfers) + used > limit:
         report.errors.append(f"{len(transfers)} transfers proposed + {used} already made: the limit is {limit} per window.")
 
+    as_of = read_as_of(rules, plan, report)
     credits = squad.get("credits", 0)
     report.info.append(f"Starting credits: {credits:g}")
     sold = set()
@@ -121,6 +191,7 @@ def check_transfers(rules, squad, plan, report):
         if rules["market"].get("same_role", True) and out["role"] != new.get("role"):
             report.errors.append(f"Transfer {i}: {out['name']} is {out['role']} but {new['name']} is {new.get('role')}; "
                                  "a transfer must stay in the same role.")
+        check_card(rules, new["name"], new.get("club"), new.get("verified"), as_of, report, f"Transfer {i}")
         if "price" not in new:
             report.errors.append(f"Transfer {i}: the current price of {new['name']} is missing.")
             continue
@@ -183,6 +254,11 @@ def check_lineup(rules, squad, lineup, report):
                 report.errors.append(f"The {field.replace('_', ' ')} ({name}) must be a starter.")
         if lineup.get("captain") and lineup.get("vice_captain") and key(lineup["captain"]) == key(lineup["vice_captain"]):
             report.errors.append("Captain and vice captain are the same player.")
+
+    as_of = read_as_of(rules, lineup, report)
+    cards = {key(n): c for n, c in lineup.get("verified", {}).items()}
+    for p in starters:
+        check_card(rules, p["name"], p.get("club"), cards.get(key(p["name"])), as_of, report, "Starter")
 
     for p in starters:
         status = p.get("status", "ok")

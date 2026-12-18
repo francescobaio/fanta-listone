@@ -1,5 +1,6 @@
 {
-  "_note": "Each transfer: who goes out (name as in the squad) and who comes in, with role, club and current price. Order matters: credits may never go below zero after any transfer.",
+  "_note": "Each transfer: who goes out (name as in the squad) and who comes in, with role, club, current price and a verification card from this matchday's news. Order matters: credits may never go below zero after any transfer. 'as_of' is the day the news was checked.",
+  "as_of": "2026-12-18",
   "transfers_used": 0,
   "transfers": [
     {
@@ -8,7 +9,28 @@
         "name": "Fwd Zulu",
         "role": "A",
         "club": "BOR",
-        "price": 10
+        "price": 10,
+        "verified": {
+          "club": "BOR",
+          "status": "available",
+          "starting": "sure",
+          "minutes_last_3": [
+            90,
+            90,
+            84
+          ],
+          "sources": [
+            {
+              "site": "fantacalcio.it probabili formazioni",
+              "date": "2026-12-18"
+            },
+            {
+              "site": "Gazzetta probabili formazioni",
+              "date": "2026-12-17"
+            }
+          ],
+          "news": "penalty taker"
+        }
       }
     },
     {
@@ -17,7 +39,27 @@
         "name": "Mid Amber",
         "role": "C",
         "club": "CAS",
-        "price": 5
+        "price": 5,
+        "verified": {
+          "club": "CAS",
+          "status": "available",
+          "starting": "sure",
+          "minutes_last_3": [
+            90,
+            90,
+            84
+          ],
+          "sources": [
+            {
+              "site": "fantacalcio.it probabili formazioni",
+              "date": "2026-12-18"
+            },
+            {
+              "site": "Gazzetta probabili formazioni",
+              "date": "2026-12-17"
+            }
+          ]
+        }
       }
     }
   ]

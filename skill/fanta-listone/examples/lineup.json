@@ -1,4 +1,6 @@
 {
+  "_note": "Starters, bench in order, captain and vice. Every starter needs a verification card from this matchday's news; 'as_of' is the day the news was checked.",
+  "as_of": "2026-12-18",
   "competition": "League",
   "formation": "3-4-3",
   "starters": [
@@ -24,5 +26,227 @@
     "Fwd Yankee"
   ],
   "captain": "Mid Lima",
-  "vice_captain": "Fwd Tango"
+  "vice_captain": "Fwd Tango",
+  "verified": {
+    "Gk Alpha": {
+      "club": "ALP",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "Def Delta": {
+      "club": "DUN",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "Def Echo": {
+      "club": "ELM",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "Def Foxtrot": {
+      "club": "FAR",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "Mid Lima": {
+      "club": "DUN",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "Mid Mike": {
+      "club": "ELM",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "Mid November": {
+      "club": "FAR",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "Mid Oscar": {
+      "club": "GRA",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "Fwd Tango": {
+      "club": "DUN",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "Fwd Uniform": {
+      "club": "ELM",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    "Fwd Xray": {
+      "club": "HAV",
+      "status": "available",
+      "starting": "sure",
+      "minutes_last_3": [
+        90,
+        90,
+        84
+      ],
+      "sources": [
+        {
+          "site": "fantacalcio.it probabili formazioni",
+          "date": "2026-12-18"
+        },
+        {
+          "site": "Gazzetta probabili formazioni",
+          "date": "2026-12-17"
+        }
+      ]
+    }
+  }
 }

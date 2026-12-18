@@ -163,5 +163,15 @@
       ],
       "strategy_note": "Head-to-head games are decided by goals (thresholds 66/70/74...), not points: half a point is sometimes worthless and sometimes worth a goal."
     }
-  ]
+  ],
+  "verification": {
+    "required": true,
+    "min_sources": 2,
+    "max_source_age_days": 3,
+    "allowed_starting": [
+      "sure",
+      "likely"
+    ],
+    "notes": "Every incoming player and every starter needs a verification card: current club, status, starting chance and dated sources. check.py rejects proposals without one."
+  }
 }
