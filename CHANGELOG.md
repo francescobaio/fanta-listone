@@ -8,4 +8,4 @@
   against a real league's options page.
 - `check.py` validates squads, transfers and lineups; `score.py` scores lineups with real ratings and finds the
   best lineup in hindsight.
-- Tests, CI, release workflow, README and icon.
+- Tests, CI, release workflow, README with banner and icon (both drawn by scripts in `tools/`).
