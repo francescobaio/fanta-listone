@@ -1,0 +1,24 @@
+{
+ "matchday": 17,
+ "claude": {
+  "transfers": [
+   {
+    "out": "Mastantuono",
+    "in": "Moreira",
+    "why": "Fantamedia 8,14 contro 6,47 di Mastantuono; titolare per fantacalcio.it e Gazzetta. Poi Monza (T), Fiorentina (C), Roma (T)."
+   },
+   {
+    "out": "Douvikas",
+    "in": "Varela G.",
+    "why": "Fantamedia 9,46 e rigorista (3 su 3) contro 7,67 di Douvikas. Prima il Milan, poi Genoa, Frosinone, Sassuolo: calendario buono."
+   },
+   {
+    "out": "Cabal",
+    "in": "Pavard",
+    "why": "Cabal è fuori fino alla 23ª: al suo posto un difensore che gioca, e 3 crediti in più."
+   }
+  ],
+  "published_at": "2026-12-18T15:25:24+00:00"
+ },
+ "manager": null
+}

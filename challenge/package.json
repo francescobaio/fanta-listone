@@ -1,0 +1,10 @@
+{
+  "name": "can-you-beat-claude",
+  "private": true,
+  "description": "The Can you beat Claude? page of fanta-listone: vote your transfers, then see Claude's.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node tools/dev_server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

@@ -1,4 +1,4 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = [".", "skill/fanta-listone/scripts"]
+pythonpath = [".", "skill/fanta-listone/scripts", "challenge/tools"]
 addopts = "--import-mode=importlib"
