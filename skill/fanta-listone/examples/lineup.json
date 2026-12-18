@@ -1,0 +1,28 @@
+{
+  "competition": "League",
+  "formation": "3-4-3",
+  "starters": [
+    "Gk Alpha",
+    "Def Delta",
+    "Def Echo",
+    "Def Foxtrot",
+    "Mid Lima",
+    "Mid Mike",
+    "Mid November",
+    "Mid Oscar",
+    "Fwd Tango",
+    "Fwd Uniform",
+    "Fwd Xray"
+  ],
+  "bench": [
+    "Gk Bravo",
+    "Def Golf",
+    "Def Hotel",
+    "Mid Papa",
+    "Mid Quebec",
+    "Fwd Victor",
+    "Fwd Yankee"
+  ],
+  "captain": "Mid Lima",
+  "vice_captain": "Fwd Tango"
+}

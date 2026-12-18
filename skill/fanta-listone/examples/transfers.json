@@ -1,0 +1,24 @@
+{
+  "_note": "Each transfer: who goes out (name as in the squad) and who comes in, with role, club and current price. Order matters: credits may never go below zero after any transfer.",
+  "transfers_used": 0,
+  "transfers": [
+    {
+      "out": "Fwd Victor",
+      "in": {
+        "name": "Fwd Zulu",
+        "role": "A",
+        "club": "BOR",
+        "price": 10
+      }
+    },
+    {
+      "out": "Mid Sierra",
+      "in": {
+        "name": "Mid Amber",
+        "role": "C",
+        "club": "CAS",
+        "price": 5
+      }
+    }
+  ]
+}

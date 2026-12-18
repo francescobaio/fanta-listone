@@ -1,0 +1,186 @@
+{
+  "_note": "Example squad: fictional players and clubs. Roles: P goalkeeper, D defender, C midfielder, A forward. Status: ok (default), doubtful, injured, suspended, left_serie_a.",
+  "team": "Example FC",
+  "matchday": 17,
+  "credits": 3,
+  "transfers_used": 0,
+  "players": [
+    {
+      "name": "Gk Alpha",
+      "role": "P",
+      "club": "ALP",
+      "price": 14,
+      "paid": 14
+    },
+    {
+      "name": "Gk Bravo",
+      "role": "P",
+      "club": "BOR",
+      "price": 5,
+      "paid": 5
+    },
+    {
+      "name": "Gk Charlie",
+      "role": "P",
+      "club": "CAS",
+      "price": 1,
+      "paid": 1
+    },
+    {
+      "name": "Def Delta",
+      "role": "D",
+      "club": "DUN",
+      "price": 16,
+      "paid": 16
+    },
+    {
+      "name": "Def Echo",
+      "role": "D",
+      "club": "ELM",
+      "price": 12,
+      "paid": 12
+    },
+    {
+      "name": "Def Foxtrot",
+      "role": "D",
+      "club": "FAR",
+      "price": 9,
+      "paid": 9
+    },
+    {
+      "name": "Def Golf",
+      "role": "D",
+      "club": "GRA",
+      "price": 11,
+      "paid": 11
+    },
+    {
+      "name": "Def Hotel",
+      "role": "D",
+      "club": "HAV",
+      "price": 9,
+      "paid": 9
+    },
+    {
+      "name": "Def India",
+      "role": "D",
+      "club": "ALP",
+      "price": 8,
+      "paid": 8
+    },
+    {
+      "name": "Def Juliet",
+      "role": "D",
+      "club": "BOR",
+      "price": 7,
+      "paid": 7
+    },
+    {
+      "name": "Def Kilo",
+      "role": "D",
+      "club": "CAS",
+      "price": 4,
+      "paid": 4
+    },
+    {
+      "name": "Mid Lima",
+      "role": "C",
+      "club": "DUN",
+      "price": 19,
+      "paid": 19
+    },
+    {
+      "name": "Mid Mike",
+      "role": "C",
+      "club": "ELM",
+      "price": 16,
+      "paid": 16
+    },
+    {
+      "name": "Mid November",
+      "role": "C",
+      "club": "FAR",
+      "price": 17,
+      "paid": 17
+    },
+    {
+      "name": "Mid Oscar",
+      "role": "C",
+      "club": "GRA",
+      "price": 21,
+      "paid": 21
+    },
+    {
+      "name": "Mid Papa",
+      "role": "C",
+      "club": "HAV",
+      "price": 12,
+      "paid": 12
+    },
+    {
+      "name": "Mid Quebec",
+      "role": "C",
+      "club": "ALP",
+      "price": 8,
+      "paid": 8
+    },
+    {
+      "name": "Mid Romeo",
+      "role": "C",
+      "club": "BOR",
+      "price": 6,
+      "paid": 6
+    },
+    {
+      "name": "Mid Sierra",
+      "role": "C",
+      "club": "CAS",
+      "price": 7,
+      "paid": 7
+    },
+    {
+      "name": "Fwd Tango",
+      "role": "A",
+      "club": "DUN",
+      "price": 30,
+      "paid": 30
+    },
+    {
+      "name": "Fwd Uniform",
+      "role": "A",
+      "club": "ELM",
+      "price": 28,
+      "paid": 28
+    },
+    {
+      "name": "Fwd Victor",
+      "role": "A",
+      "club": "FAR",
+      "price": 8,
+      "paid": 8
+    },
+    {
+      "name": "Fwd Whiskey",
+      "role": "A",
+      "club": "GRA",
+      "price": 15,
+      "paid": 15,
+      "status": "injured",
+      "notes": "out for 3 weeks"
+    },
+    {
+      "name": "Fwd Xray",
+      "role": "A",
+      "club": "HAV",
+      "price": 14,
+      "paid": 14
+    },
+    {
+      "name": "Fwd Yankee",
+      "role": "A",
+      "club": "ALP",
+      "price": 6,
+      "paid": 6
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "name": "Example listone league",
+  "platform": "Leghe Fantacalcio (leghe.fantacalcio.it)",
+  "notes": "The rules of a real listone league on Leghe Fantacalcio, checked against its league options page. Fields ending in '_unverified' are inferred, not confirmed. Copy this file and edit it for your league.",
+  "format": "classic",
+  "player_availability": "multiple",
+  "squad": {
+    "initial_budget": 250,
+    "composition": {
+      "P": 3,
+      "D": 8,
+      "C": 8,
+      "A": 6
+    },
+    "buy_price": "current_price",
+    "sell_price": "current_price",
+    "sell_price_unverified": "Inferred from the sell button (+current price) on the market page; never confirmed with a real sale."
+  },
+  "market": {
+    "transfers_per_window": 3,
+    "unused_transfers_carry_over": false,
+    "same_role": true,
+    "notes": "After every operation the squad must stay 3-8-8-6, so each transfer is a sale plus a purchase in the same role. The limit counts purchases. A released player can be bought back later. Window times are shown on the market page."
+  },
+  "lineup": {
+    "deadline": "1 minute before the first match of the matchday",
+    "missing_lineup": "the previous matchday's lineup is reused",
+    "lineups_per_matchday": "one for the League and one for the Champions when both are played",
+    "formations": [
+      "3-4-3",
+      "3-5-2",
+      "4-3-3",
+      "4-4-2",
+      "4-5-1",
+      "5-3-2",
+      "5-4-1"
+    ],
+    "max_substitutions": 5,
+    "substitution_type": "traditional",
+    "substitution_notes": "A starter without a rating is replaced by the first bench player of the same role with a rating, in bench order. The formation never changes.",
+    "visibility": "Squads are always hidden from other managers; lineups become visible when the matchday starts.",
+    "formations_verified": "All seven formations are enabled in the league options.",
+    "bench": {
+      "size": 14,
+      "order": "free (any role, in the order you choose)"
+    },
+    "switch": false,
+    "automatic_reserve": false,
+    "deadline_minutes_before_kickoff": 1,
+    "hidden_lineups": true
+  },
+  "postponements": "If a match is not played within 48 hours of its original time, EVERY player of both clubs gets a rating of 6, injured and suspended players included.",
+  "scoring": {
+    "first_goal_threshold": 66,
+    "threshold_step": 4,
+    "bonuses": {
+      "goal": 3,
+      "goal_conceded": -1,
+      "penalty_scored": 3,
+      "penalty_missed": -3,
+      "penalty_saved": 3,
+      "yellow_card": -0.5,
+      "red_card": -1,
+      "assist": 1,
+      "own_goal": -2,
+      "winning_goal": 0.5,
+      "clean_sheet": 1,
+      "player_of_the_match": 0.5,
+      "draw_goal": 0,
+      "assist_soft": 1,
+      "assist_gold": 1
+    },
+    "bonus_notes": "Goal conceded and clean sheet effectively apply to goalkeepers only. Goal and penalty scored are separate +3 bonuses; a penalty goal is most likely counted once (+3), not +6 (unverified on a match report). No goal-difference adjustments (limita vittoria / pareggio / autogol all off). No role or formation modifiers.",
+    "captain": {
+      "enabled": true,
+      "vice_captain": true,
+      "designation": "match by match",
+      "based_on": "rating (not fanta score)",
+      "table": [
+        {
+          "max_rating": 4.5,
+          "bonus": -1.5
+        },
+        {
+          "max_rating": 5.0,
+          "bonus": -1.0
+        },
+        {
+          "max_rating": 5.5,
+          "bonus": -0.5
+        },
+        {
+          "max_rating": 6.0,
+          "bonus": 0.0
+        },
+        {
+          "max_rating": 6.5,
+          "bonus": 0.5
+        },
+        {
+          "max_rating": 7.0,
+          "bonus": 1.0
+        },
+        {
+          "max_rating": 99,
+          "bonus": 1.5
+        }
+      ],
+      "vice_captain_unverified": "The vice captain steps in when the captain gets no rating, 'according to the platform's rules'."
+    },
+    "fair_play": {
+      "enabled": true,
+      "bonus": 1,
+      "condition": "No rated player (starter or substitute) booked or sent off, and all 11 players on the pitch after substitutions have a rating. A 6 given for a postponed match counts as a valid rating."
+    },
+    "rating_source": "Fantacalcio",
+    "booked_without_rating": "disabled: a player booked without a rating is substituted normally"
+  },
+  "competitions": [
+    {
+      "name": "League",
+      "format": "one against all",
+      "matchdays": "1-38",
+      "standings": [
+        "points",
+        "total score",
+        "goal difference",
+        "goals scored",
+        "goals conceded",
+        "head-to-head table"
+      ],
+      "strategy_note": "Leghe Fantacalcio shows this standing by total score: what matters is scoring high every matchday, consistently."
+    },
+    {
+      "name": "Champions",
+      "format": "4 groups of 25 (single round, matchdays 1-25), top 8 go through; then two-legged knockout rounds",
+      "knockout_matchdays": {
+        "round_of_32": [
+          26,
+          27
+        ],
+        "round_of_16": [
+          28,
+          29
+        ],
+        "quarter_finals": [
+          30,
+          31
+        ],
+        "semi_finals": [
+          32,
+          33
+        ],
+        "final": [
+          34
+        ]
+      },
+      "tiebreakers": [
+        "results",
+        "extra time and penalties",
+        "total score",
+        "away goals"
+      ],
+      "strategy_note": "Head-to-head games are decided by goals (thresholds 66/70/74...), not points: half a point is sometimes worthless and sometimes worth a goal."
+    }
+  ]
+}

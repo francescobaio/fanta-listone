@@ -1,0 +1,6 @@
+# Squads are secret in the league: the journal never goes into the repository
+journal/
+*.zip
+__pycache__/
+.DS_Store
+.pytest_cache/
