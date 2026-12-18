@@ -112,6 +112,8 @@ flowchart LR
 You need a Claude account (the free plan works) with code execution turned on. No server, no API key, no
 Python on your computer.
 
+<img src="docs/tutorial.gif" alt="Five steps: download the zip, turn on code execution, upload the skill, send your squad, get a checked answer" width="720">
+
 1. Download `fanta-listone.zip` from the [latest release](../../releases/latest). Don't unzip it.
 2. In Claude, open **Settings → Capabilities** and turn on **Code execution and file creation** (on some
    plans it is called *Create and edit files*).
@@ -183,7 +185,8 @@ python -m pytest tests/unit # the fast layer
 - **Unit** (`tests/unit`): the rule checks and the scoring, in memory.
 - **End-to-end** (`tests/e2e`): the scripts run as Claude runs them, on the examples shipped in the skill.
 
-The icon and the banner are drawn by `tools/make_icon.py` and `tools/make_banner.py`. Every change goes through
+The icon, the banner and the tutorial GIF are drawn by `tools/make_icon.py`, `tools/make_banner.py` and
+`tools/make_tutorial.py`. Every change goes through
 a pull request; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License

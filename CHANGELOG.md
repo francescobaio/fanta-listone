@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The README presents the Can you beat Claude? challenge, with a screenshot and the live link.
+- A 25-second tutorial GIF in Get started: from download to answer (`tools/make_tutorial.py`, English or Italian).
 
 - The README opens again with the Friday-afternoon deadline story.
 - **Can you beat Claude?** (`challenge/`): pages, in Italian, where anyone makes up to three transfers on a
