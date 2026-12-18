@@ -5,7 +5,7 @@
   const { el, $, getJSON, loadChallenge, loadState, publicId } = window.Fanta;
   const LABEL = { claude: "Claude", manager: "Manager della rosa" };
 
-  const label = (row, me) => (row.id === me ? `${row.who} (tu)` : LABEL[row.id] || row.who);
+  const label = (row) => LABEL[row.id] || row.who;
   const rowClass = (row, me) => [row.id === "claude" ? "claude" : "", row.id === me ? "me" : ""].join(" ").trim();
   const medal = (rank) => ({ 1: "🥇", 2: "🥈", 3: "🥉" }[rank] || rank);
   const place = (row) => (row.played ? medal(row.rank) : "–");
