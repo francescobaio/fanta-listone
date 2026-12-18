@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The README opens again with the Friday-afternoon deadline story.
 - **Can you beat Claude?** (`challenge/`): pages, in Italian, where anyone makes up to three transfers on a
   real squad and votes until the league's market closes. Right after voting, `/cambi` shows Claude's, the
   manager's and everyone else's transfers. After the matchday every entry is scored by the best lineup its
