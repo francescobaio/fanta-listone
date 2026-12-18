@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The README presents the Can you beat Claude? challenge, with a screenshot and the live link.
+
 - The README opens again with the Friday-afternoon deadline story.
 - **Can you beat Claude?** (`challenge/`): pages, in Italian, where anyone makes up to three transfers on a
   real squad and votes until the league's market closes. Right after voting, `/cambi` shows Claude's, the
