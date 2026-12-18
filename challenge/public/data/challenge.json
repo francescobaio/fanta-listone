@@ -1,11 +1,11 @@
 {
- "matchday": 17,
+ "matchday": 16,
  "max_transfers": 3,
  "voting_opens": null,
- "voting_closes": "2027-01-02T12:15:00+01:00",
- "claude_picks_sha256": "bbb95e5b0dd1655a6e849d5bc2264615a78e53cff68bffda69bea4a8281de71e",
- "claude_picks_published_at": "2026-12-18T15:25:24+00:00",
- "source": "fantacalcio.it, quotazioni e probabili formazioni del 18/12/2026",
+ "voting_closes": "2026-12-18T18:15:00+01:00",
+ "claude_picks_sha256": "2b232401fa85fb3e8aa040bbfc60a0ac29537b0d3200d9b45c9b65eabdb306fb",
+ "claude_picks_published_at": "2026-12-18T15:41:11+00:00",
+ "source": "fantacalcio.it, quotazioni e probabili formazioni della 16ª giornata (18/12/2026)",
  "squad": {
   "credits": 7,
   "players": [
