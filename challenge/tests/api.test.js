@@ -147,3 +147,27 @@ test("a database failure is reported, not hidden", async () => {
   assert.equal(res.statusCode, 503);
   assert.equal(res.body.error, "database");
 });
+
+test("before the market closes, a voter's vote is saved but the picks stay locked", async () => {
+  fresh({ reveal_after: "2098-06-01T00:00:00Z" });
+
+  const res = await call(vote, { method: "POST", body: ballot() });
+  const later = await call(state, { query: { voter: VOTER } });
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.reveal, undefined);
+  assert.equal(res.body.votes, 1);
+  assert.equal(later.body.reveal, undefined);
+  assert.equal(later.body.mine.nick, "Tester");
+});
+
+test("after the market closes, voters see the picks while voting is still open", async () => {
+  fresh({ reveal_after: "2000-01-01T00:00:00Z" });
+  await call(vote, { method: "POST", body: ballot() });
+
+  const mine = await call(state, { query: { voter: VOTER } });
+  const other = await call(state, { query: { voter: OTHER } });
+
+  assert.deepEqual(mine.body.reveal.claude, fixtures.picks.claude);
+  assert.equal(other.body.reveal, undefined);
+});

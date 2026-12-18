@@ -21,16 +21,21 @@ challenge/
 The same as `check.py`: at most three transfers, same role, nobody bought twice or already owned, and
 credits that end at zero or above (the sales that free credits are made first, so the order of the picks
 does not matter). One vote per person and matchday, a nickname used once per matchday, at most three
-votes from one connection. Voting opens when the market closes and closes at the first kickoff.
+votes from one connection.
+
+Voting runs all week and closes at the first kickoff. Claude's and the manager's transfers unlock for voters
+only when the market closes (`reveal_after`), so nobody can vote, read them and copy them into the league
+before the deadline; everyone else sees them once voting closes.
 
 ## Every matchday
 
-1. **When the market closes**, with Claude's final plan and the manager's real transfers in the journal:
+1. **Before the market closes**, with Claude's final plan and the manager's real transfers in the journal:
    ```bash
    python challenge/tools/build_challenge.py --matchday 18 \
      --squad ../journal/MD18/squad.json --pool ../journal/MD18/pool.txt \
      --claude ../journal/MD18/transfers_claude.json --manager ../journal/MD18/transfers_manager.json \
-     --voting-opens 2027-01-04T18:15:00+01:00 --voting-closes 2027-01-05T18:30:00+01:00 \
+     --voting-opens 2027-01-03T23:00:00+01:00 --reveal-after 2027-01-05T18:15:00+01:00 \
+     --voting-closes 2027-01-05T18:30:00+01:00 \
      --source "fantacalcio.it, quotazioni e probabili formazioni del 04/01/2027"
    ```
    The squad is the one **before** the matchday's transfers. Write each transfer's `why` in Italian: the page

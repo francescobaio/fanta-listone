@@ -3,8 +3,9 @@
  "max_transfers": 3,
  "voting_opens": null,
  "voting_closes": "2027-01-02T12:30:00+01:00",
- "claude_picks_sha256": "1ddc9a72b1b83abb71807467f1a965ee86b3ff4bb25116e016d332477de167ac",
- "claude_picks_published_at": "2026-12-18T14:59:58+00:00",
+ "reveal_after": "2027-01-02T12:15:00+01:00",
+ "claude_picks_sha256": "eacab69b54be62e0cf24813e7a6b3a378e5734e194f1875a5437516118bf82f3",
+ "claude_picks_published_at": "2026-12-18T15:13:43+00:00",
  "source": "fantacalcio.it, quotazioni e probabili formazioni del 18/12/2026",
  "squad": {
   "credits": 7,

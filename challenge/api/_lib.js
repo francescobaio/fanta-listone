@@ -16,6 +16,16 @@ function isOpen(now = new Date(), env = process.env) {
   return (!opens || now >= opens) && now < new Date(lib.challenge.voting_closes);
 }
 
+/** Claude's and the manager's picks unlock at the market close, so nobody can copy them into a league. */
+function revealDue(now = new Date()) {
+  return !lib.challenge.reveal_after || now >= new Date(lib.challenge.reveal_after);
+}
+
+/** Voting has ended: from now on everyone may see the picks. */
+function isClosed(now = new Date()) {
+  return now >= new Date(lib.challenge.voting_closes);
+}
+
 function prefix() {
   return `challenge:md${lib.challenge.matchday}`;
 }
@@ -70,7 +80,7 @@ function send(res, status, body) {
 }
 
 const lib = {
-  challenge, picks, isOpen, prefix, redis, addressHash, reveal, send,
+  challenge, picks, isOpen, isClosed, revealDue, prefix, redis, addressHash, reveal, send,
   key: require("../public/rules.js").key,
   validate: require("../public/rules.js").validate,
   transferKey: require("../public/rules.js").transferKey,
