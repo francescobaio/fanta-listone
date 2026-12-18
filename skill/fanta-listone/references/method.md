@@ -71,6 +71,8 @@ The lineup is due before the **first match of the matchday** and counts for ever
 
 ## Self-check before answering
 - [ ] Does every player you recommend (bought, started, captain) have a verification card from this matchday?
+- [ ] Are the cards' sources about this matchday, not just dated this week? If this matchday's news is not out, is the plan marked provisional and said to be so?
+- [ ] Did you flag every recommended player who is one booking from a ban, especially the captain?
 - [ ] Did you check the user's own squad against this matchday's injury list and probable lineups?
 - [ ] Does every piece of news have a source and a date from this matchday?
 - [ ] Does every player still play for the club you name?

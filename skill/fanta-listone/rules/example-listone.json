@@ -172,6 +172,6 @@
       "sure",
       "likely"
     ],
-    "notes": "Every incoming player and every starter needs a verification card: current club, status, starting chance and dated sources. check.py rejects proposals without one."
+    "notes": "Every incoming player and every starter needs a verification card: current club, status, starting chance, one_booking_from_ban, and dated sources that name the matchday they are about. Sources about another matchday only count in a proposal marked provisional. check.py rejects proposals without a card."
   }
 }

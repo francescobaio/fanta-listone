@@ -2,7 +2,7 @@
 import pytest
 
 import check
-from tests.helpers.squads import AS_OF, card, lineup_343, player, rules, squad
+from tests.helpers.squads import AS_OF, MATCHDAY, card, lineup_343, player, rules, squad
 
 
 def run_squad(sq):
@@ -13,7 +13,7 @@ def run_squad(sq):
 
 def run_transfers(sq, transfers, used=None):
     report = check.Report()
-    plan = {"as_of": AS_OF, "transfers": transfers}
+    plan = {"as_of": AS_OF, "matchday": MATCHDAY, "transfers": transfers}
     if used is not None:
         plan["transfers_used"] = used
     new_squad = check.check_transfers(rules(), sq, plan, report)
@@ -282,3 +282,75 @@ def test_verification_can_be_switched_off_in_the_rulebook():
     check.check_transfers(no_check, squad(), {"transfers": [swap("A1", "X", "A", 10, verified=None)]}, report)
 
     assert report.errors == []
+
+
+# Verification: the sources must be about the matchday of the proposal
+
+def test_a_proposal_must_say_which_matchday_it_is_for():
+    lineup = lineup_343()
+    del lineup["matchday"]
+
+    report = run_lineup(squad(), lineup)
+
+    assert "Missing 'matchday': the Serie A matchday this proposal is for (a number)." in report.errors
+
+
+def test_fresh_sources_about_last_matchday_are_refused():
+    last_week = card(matchdays=(MATCHDAY - 1, MATCHDAY - 1))
+
+    report, _ = run_transfers(squad(), [swap("A1", "X", "A", 10, verified=last_week)])
+
+    assert any(e.startswith(f"Transfer 1: X: 0 source(s) about matchday {MATCHDAY}, at least 2 required; "
+                            f"about other matchdays: source1 (matchday {MATCHDAY - 1})") for e in report.errors)
+
+
+def test_one_source_about_this_matchday_is_not_enough_when_two_are_required():
+    mixed = card(matchdays=(MATCHDAY, MATCHDAY - 1))
+
+    report, _ = run_transfers(squad(), [swap("A1", "X", "A", 10, verified=mixed)])
+
+    assert any(f"1 source(s) about matchday {MATCHDAY}" in e for e in report.errors)
+
+
+def test_a_source_that_does_not_name_its_matchday_is_refused():
+    unnamed = card()
+    del unnamed["sources"][0]["matchday"]
+
+    report, _ = run_transfers(squad(), [swap("A1", "X", "A", 10, verified=unnamed)])
+
+    assert any("source 'source1' does not say which matchday it is about" in e for e in report.errors)
+
+
+def test_a_provisional_plan_on_last_matchday_news_passes_with_a_warning():
+    last_week = card(matchdays=(MATCHDAY - 1, MATCHDAY - 1))
+    plan = {"as_of": AS_OF, "matchday": MATCHDAY, "provisional": True,
+            "transfers": [swap("A1", "X", "A", 10, verified=last_week)]}
+    report = check.Report()
+
+    check.check_transfers(rules(), squad(), plan, report)
+
+    assert report.errors == []
+    assert report.provisional
+    assert any(w.startswith(f"Transfer 1: X: 0 source(s) about matchday {MATCHDAY}") for w in report.warnings)
+
+
+# Verification: players one booking from a ban (diffidati)
+
+def test_a_card_must_say_whether_the_player_is_one_booking_from_a_ban():
+    unknown = card()
+    del unknown["one_booking_from_ban"]
+
+    report, _ = run_transfers(squad(), [swap("A1", "X", "A", 10, verified=unknown)])
+
+    assert any(e.startswith("Transfer 1: X: say whether he is one booking from a ban") for e in report.errors)
+
+
+def test_a_starter_one_booking_from_a_ban_is_a_warning_naming_the_next_matchday():
+    lineup = lineup_343()
+    lineup["verified"]["D1"] = card(one_booking_from_ban=True)
+
+    report = run_lineup(squad(), lineup)
+
+    assert report.errors == []
+    assert (f"Starter: D1 is one booking from a ban (diffidato): a yellow card rules him out of matchday "
+            f"{MATCHDAY + 1}.") in report.warnings
