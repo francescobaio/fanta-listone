@@ -8,9 +8,18 @@
 Fresh news, checked numbers and a written method for every transfer window and every lineup.</p>
 
 <p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#use">Use</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#is-it-any-good">Is it any good?</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/francescobaio/fanta-listone/actions/workflows/ci.yml"><img src="https://github.com/francescobaio/fanta-listone/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://claude.ai"><img src="https://img.shields.io/badge/Claude-skill-d97757" alt="Claude skill"></a>
   <img src="https://img.shields.io/badge/Serie%20A-2026%2F27-1248d6" alt="Serie A 2026/27">
+  <img src="https://img.shields.io/badge/python-3.10%2B-1248d6" alt="Python 3.10+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
@@ -101,9 +110,14 @@ Not verified: Mid Oscar's fitness, the last update is from Wednesday
 
 ## Install
 
+You need a Claude account (the free plan works) with code execution turned on. Nothing else: no server,
+no API key, no Python on your computer.
+
 On **claude.ai** (desktop or phone):
 
 1. Download `fanta-listone.zip` from the [latest release](../../releases/latest). Don't unzip it.
+   No release yet? Clone the repository and run `./build-zip.sh`, or take the zip from the latest
+   [CI run](../../actions/workflows/ci.yml) (artifact `fanta-listone`).
 2. In Claude, open **Settings -> Capabilities** and turn on **Code execution and file creation**.
 3. Open **Customize -> Skills**, press **+**, choose **Upload a skill** and pick the zip.
 
@@ -144,6 +158,9 @@ news Claude used.
 | Matchday | Claude's lineup | Manager's lineup | Best in hindsight | Wrong news |
 |---|---|---|---|---|
 | 16 | baseline, before the skill | | | |
+| 17 | dry run two weeks early (see below) | | | |
+
+Points are filled in only after the real ratings are out.
 
 ## Limits
 
