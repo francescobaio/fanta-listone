@@ -70,6 +70,8 @@ The lineup is due before the **first match of the matchday** and counts for ever
 - If the two lineups are identical, say so: the manager still has to enter both.
 
 ## Self-check before answering
+- [ ] Does every player you recommend (bought, started, captain) have a verification card from this matchday?
+- [ ] Did you check the user's own squad against this matchday's injury list and probable lineups?
 - [ ] Does every piece of news have a source and a date from this matchday?
 - [ ] Does every player still play for the club you name?
 - [ ] Were the next opponents taken from this season's fixture list, not from memory?

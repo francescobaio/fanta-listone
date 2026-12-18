@@ -61,8 +61,9 @@ Sources: fantacalcio.it probabili (Fri 11:40), Gazzetta probabili (Fri 09:15), G
 
 PLAN A (recommended) - credits: 7 -> 3
 1. Out Fwd Victor (FAR, 8) -> In Fwd Zulu (BOR, 12)  [-4]
-   Why: Victor out for 3 weeks; Zulu sure starter, penalty taker,
-   fantamedia 7.9 vs 6.1, next: ELM (H), CAS (A), DUN (H)
+   Verified: BOR, available, sure starter (fantacalcio.it 18/12, Gazzetta 17/12), minutes 90, 90, 84
+   Why: Victor out for 3 weeks; Zulu takes the penalties, fantamedia 7.9 vs 6.1,
+   next: ELM (H), CAS (A), DUN (H)
 2. ...
 Checked: squad 3-8-8-6, final credits 3
 
@@ -81,6 +82,9 @@ Not verified: Mid Oscar's fitness, the last update is from Wednesday
 
 ## Features
 
+- **Never recommends a player it has not checked.** Every player to buy or to field needs a verification
+  card: current club, available or not, sure starter or not, minutes in the last three games, and two dated
+  sources from this matchday. No card, no recommendation: the script refuses the plan.
 - **News from this week, not from memory.** Claude searches probable lineups, injuries, suspensions and form
   every time. It discards pages from past seasons and cross-checks two sources for every probable lineup.
 - **Never breaks your rules.** Budget, 3-8-8-6, transfers per window, allowed formations, captain and vice:
