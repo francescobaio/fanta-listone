@@ -20,5 +20,20 @@
   ],
   "published_at": "2026-12-18T15:41:11+00:00"
  },
- "manager": null
+ "manager": {
+  "transfers": [
+   {
+    "out": "Douvikas",
+    "in": "Varela G."
+   },
+   {
+    "out": "Krstovic",
+    "in": "Malen"
+   },
+   {
+    "out": "Mastantuono",
+    "in": "Zaniolo"
+   }
+  ]
+ }
 }
